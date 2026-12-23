@@ -56,21 +56,21 @@
       ]
     },
     {
-      "title": "AMD Developer Hackathon 2026 - ComplyAIgent",
-      "event": "AMD / Devpost - 2026",
-      "stack": "Go, LangGraph, FastAPI, Next.js, Docker, Gitleaks",
-      "bullets": [
-        "Engineered an agentic DevSecOps engine that ingests unstructured regulatory text and compiles policies into fail-closed pre-push git hooks.",
-        "Built a high-performance Go CLI pairing Gitleaks regex scanning with entropy scoring for local blocks, and a LangGraph human-in-the-loop interrupt for medium-risk approvals."
-      ]
-    },
-    {
       "title": "Kasigla (PhasmaFrame) - Community Health Telemetry",
       "event": "Build Over Nights with AWS Kiro - 2026",
       "stack": "Astro, React, Hono, SQLite, Protocol Buffers, Docker",
       "bullets": [
         "Architected an offline-first hypertension monitoring platform enabling patients to record blood pressure readings offline and execute protocol-buffered, device-to-device handoffs to Barangay Health Workers (BHWs).",
         "Implemented structured local SQLite persistence and standardized CSV clinical exports formatted for Rural Health Units (RHU)."
+      ]
+    },
+    {
+      "title": "AMD Developer Hackathon 2026 - ComplyAIgent",
+      "event": "AMD / Devpost - 2026",
+      "stack": "Go, LangGraph, FastAPI, Next.js, Docker, Gitleaks",
+      "bullets": [
+        "Engineered an agentic DevSecOps engine that ingests unstructured regulatory text and compiles policies into fail-closed pre-push git hooks.",
+        "Built a high-performance Go CLI pairing Gitleaks regex scanning with entropy scoring for local blocks, and a LangGraph human-in-the-loop interrupt for medium-risk approvals."
       ]
     },
     {

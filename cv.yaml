@@ -102,20 +102,54 @@ cv:
         podium: "true"
         stack: LoRaWAN, decentralized payments
         description: Transit tracking with fare estimates and passenger sensors.
+      - name: Kasigla
+        location: Build Over Nights with AWS Kiro 2026 — Participant
+        summary: Offline-first hypertension monitoring platform enabling patients to record blood pressure readings offline and execute protocol-buffered, device-to-device handoffs to Barangay Health Workers (BHWs); structured local SQLite persistence and standardized CSV clinical exports for Rural Health Units (RHUs).
+        event: Build Over Nights with AWS Kiro 2026
+        result: Participant
+        source: https://github.com/Phasmanastasis/PhasmaFrame
+        stack: Astro, React, Hono, SQLite, Protocol Buffers, Docker
+        description: Offline-first hypertension monitoring — protobuf handoffs to barangay health workers, SQLite, CSV exports for RHUs.
+        print: "true"
+        print_title: Kasigla (PhasmaFrame) - Community Health Telemetry
+        print_event: Build Over Nights with AWS Kiro - 2026
+        print_bullets: |
+          Architected an offline-first hypertension monitoring platform enabling patients to record blood pressure readings offline and execute protocol-buffered, device-to-device handoffs to Barangay Health Workers (BHWs).
+          Implemented structured local SQLite persistence and standardized CSV clinical exports formatted for Rural Health Units (RHU).
       - name: ComplyAIgent
         location: AMD Developer Hackathon 2026 — Participant
         summary: Built an agentic DevSecOps compliance engine that ingests regulatory text (PDF/Markdown/scraped) and automatically enforces policies as pre-push guardrails. Designed a three-tier comparator for deduplication, an LLM compactor for rule extraction, and a categorizer (buckets A1–C). Implemented a Go CLI (pg) with Gitleaks + entropy scoring to block high-risk commits locally, plus a LangGraph-powered human-in-the-loop interrupt for medium-risk approvals via FastAPI backend. Containerized with Docker, PostgreSQL for audit trails, and a Next.js dashboard for compliance health visibility.
-        event: AMD Developer Hackathon 2026
+        event: AMD Developer Hackathon 2026 (Devpost)
         result: Participant
         source: https://github.com/liitkud/complyaigent
         stack: Go, LangGraph, FastAPI, Next.js, Docker, Gitleaks
-        description: Regulatory text compiled into fail-closed DevSecOps hooks.
+        description: Regulatory text compiled into fail-closed DevSecOps hooks — Go CLI plus LangGraph approvals.
         print: "true"
         print_title: AMD Developer Hackathon 2026 - ComplyAIgent
         print_event: AMD / Devpost - 2026
         print_bullets: |
           Engineered an agentic DevSecOps engine that ingests unstructured regulatory text and compiles policies into fail-closed pre-push git hooks.
           Built a high-performance Go CLI pairing Gitleaks regex scanning with entropy scoring for local blocks, and a LangGraph human-in-the-loop interrupt for medium-risk approvals.
+      - name: SAGE
+        location: Major League Hacking, Notion MCP Challenge — Participant
+        summary: Developed an autonomous academic orchestrator bridging LLM reasoning with production APIs via MCP, automating personalized Notion workspace construction.
+        event: MLH Notion MCP Challenge 2026
+        result: Participant
+        source: https://github.com/kuyacarlo/sage-mcp
+        stack: Python, FastMCP, LangGraph, Notion API
+        description: MCP co-pilot turns CHED-verified curricula into Notion workspaces.
+        print: "true"
+        print_title: Major League Hacking, Notion MCP Challenge - SAGE
+        print_event: MLH Hackathon - 2026
+        print_bullets: |
+          Built an autonomous academic co-pilot using Model Context Protocol (MCP) to ingest CHED-verified university curricula and scaffold tailored semester workspaces in Notion.
+      - name: Case Closed
+        location: NASA Space Apps 2026 — Participant
+        summary: Climate trend analysis for the Philippines — 15 NASA variables across 1,647 municipalities.
+        event: NASA Space Apps 2026
+        result: Participant
+        source: https://github.com/kuyacarlo/case-closed
+        description: Climate trend analysis for the Philippines — 15 NASA variables across 1,647 municipalities.
       - name: Bantay
         location: "Authorized to Act: Auth0 for AI Agents — Participant"
         summary: Built a fail-closed AI pre-push git hook with a two-layer detection pipeline — regex/secretlint for known patterns, Vultr-hosted Qwen LLM for ambiguous findings. Integrated Auth0 CIBA with LangGraph interrupt nodes for async phone approvals on MEDIUM-risk pushes; HIGH-risk commits auto-blocked.
@@ -124,33 +158,6 @@ cv:
         source: https://github.com/kuyacarlo/bantay
         stack: LangGraph, Auth0
         description: Pre-push secret scanning with phone-based approval.
-      - name: Kasigla
-        location: Healthcare Telemetry Hackathon 2026 — Participant
-        summary: Offline-first hypertension monitoring platform enabling patients to record blood pressure readings offline and execute protocol-buffered, device-to-device handoffs to Barangay Health Workers (BHWs); structured local SQLite persistence and standardized CSV clinical exports for Rural Health Units (RHUs).
-        event: Healthcare Telemetry Hackathon 2026
-        result: Participant
-        source: https://github.com/Phasmanastasis/PhasmaFrame
-        stack: Astro, React, Hono, SQLite, Protocol Buffers, Docker
-        description: Offline blood-pressure tracking and device-to-device handoffs.
-        print: "true"
-        print_title: Kasigla (PhasmaFrame) - Community Health Telemetry
-        print_event: Build Over Nights with AWS Kiro - 2026
-        print_bullets: |
-          Architected an offline-first hypertension monitoring platform enabling patients to record blood pressure readings offline and execute protocol-buffered, device-to-device handoffs to Barangay Health Workers (BHWs).
-          Implemented structured local SQLite persistence and standardized CSV clinical exports formatted for Rural Health Units (RHU).
-      - name: SAGE
-        location: Major League Hacking, Notion MCP Challenge — Participant
-        summary: Developed an autonomous academic orchestrator bridging LLM reasoning with production APIs via MCP, automating personalized Notion workspace construction.
-        event: MLH Notion MCP Challenge 2026
-        result: Participant
-        source: https://github.com/kuyacarlo/sage-mcp
-        stack: Python, FastMCP, LangGraph, Notion API
-        description: MCP co-pilot turns verified curricula into Notion workspaces.
-        print: "true"
-        print_title: Major League Hacking, Notion MCP Challenge - SAGE
-        print_event: MLH Hackathon - 2026
-        print_bullets: |
-          Built an autonomous academic co-pilot using Model Context Protocol (MCP) to ingest CHED-verified university curricula and scaffold tailored semester workspaces in Notion.
       - name: KLIMA
         location: UP Data Science Society & Eskwelabs, PJDSC 2025 — Participant
         summary: Designed a Bronze→Silver→Gold ETL pipeline transforming raw environmental data into localized LGU disaster risk alerts; engineered API interconnectivity and containerized ML inference microservices, piloted in Calumpit, Bulacan.
@@ -197,16 +204,28 @@ cv:
         print_text: CLI suite for seamlessly switching multiple Git identities, GPG signing keys, and scoped SSH URLs per repository.
       - name: WorkSight
         summary: Agentic engine transforming fragmented enterprise metadata into predictive burnout and productivity insights.
-        description: Agentic engine for workforce burnout and productivity insights.
+        description: Agentic engine for workforce burnout and productivity insights. Top 3, BPI DataWave 2025.
         layers: "4,5"
         links: '{"source":"https://github.com/4sightorg/worksight"}'
         featured: "true"
+      - name: SAGE
+        summary: MCP co-pilot that turns CHED-verified curricula into Notion semester workspaces.
+        description: MCP co-pilot that turns CHED-verified curricula into Notion semester workspaces. MLH Notion MCP Challenge 2026.
+        layers: "5,6"
+        links: '{"live":"https://sage.kuyacarlo.dev","source":"https://github.com/kuyacarlo/sage-mcp"}'
+        featured: "true"
+      - name: Case Closed
+        summary: Climate trend analysis for the Philippines across 1,647 municipalities using 15 NASA variables.
+        description: Climate trend detective for the Philippines — 15 NASA variables across 1,647 municipalities. NASA Space Apps 2026.
+        layers: "4,5"
+        links: '{"live":"https://caseclosed.kuyacarlo.dev","source":"https://github.com/kuyacarlo/case-closed"}'
+        featured: "true"
       - name: Kasigla
         summary: Offline-first hypertension monitoring platform with protocol-buffered device-to-device handoffs to Barangay Health Workers.
-        description: Offline-first hypertension follow-up MVP.
+        description: Offline-first hypertension monitoring with device-to-device handoffs for barangay health workers.
         layers: "5,6"
         links: '{"source":"https://github.com/Phasmanastasis/PhasmaFrame"}'
-        featured: "false"
+        featured: "true"
       - name: BetterBulakan
         summary: Public utility portal and information transparency hub for the Municipality of Bulakan, Bulacan.
         description: Civic portal for Bulakan, Bulacan.
@@ -243,6 +262,12 @@ cv:
         print: "true"
         print_title: v4l2loopback-fedora [DKMS, Shell]
         print_text: Packaging script and DKMS module automation for Video4Linux loopback virtual camera devices on Fedora Linux.
+      - name: quadlet-compose
+        summary: Go generator plus CLI that runs Podman Compose stacks as systemd user services.
+        description: Run Podman Compose stacks as systemd user services — Go generator plus CLI.
+        layers: "4"
+        links: '{"source":"https://github.com/kuyacarlo/quadlet-compose"}'
+        featured: "false"
       - name: Nutrition API (meal-server)
         summary: Built an API for serving nutritional facts from various sources onto downstream devices.
         description: FastAPI service over a nutrition dataset.
