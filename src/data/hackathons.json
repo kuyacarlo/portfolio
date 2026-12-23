@@ -1,6 +1,6 @@
 [
   {
-    "result": "Top 3 Finalist",
+    "result": "Top 3 finalist",
     "project": "WorkSight",
     "event": "BPI DataWave 2025",
     "podium": true,
@@ -16,11 +16,35 @@
   },
   {
     "result": "Participant",
-    "project": "ComplyAIgent",
-    "event": "AMD Developer Hackathon 2026",
+    "project": "Kasigla",
+    "event": "Build Over Nights with AWS Kiro 2026",
     "podium": false,
-    "description": "Regulatory text compiled into fail-closed DevSecOps hooks.",
+    "description": "Offline-first hypertension monitoring — protobuf handoffs to barangay health workers, SQLite, CSV exports for RHUs.",
+    "source": "https://github.com/Phasmanastasis/PhasmaFrame"
+  },
+  {
+    "result": "Participant",
+    "project": "ComplyAIgent",
+    "event": "AMD Developer Hackathon 2026 (Devpost)",
+    "podium": false,
+    "description": "Regulatory text compiled into fail-closed DevSecOps hooks — Go CLI plus LangGraph approvals.",
     "source": "https://github.com/liitkud/complyaigent"
+  },
+  {
+    "result": "Participant",
+    "project": "SAGE",
+    "event": "MLH Notion MCP Challenge 2026",
+    "podium": false,
+    "description": "MCP co-pilot turns CHED-verified curricula into Notion workspaces.",
+    "source": "https://github.com/kuyacarlo/sage-mcp"
+  },
+  {
+    "result": "Participant",
+    "project": "Case Closed",
+    "event": "NASA Space Apps 2026",
+    "podium": false,
+    "description": "Climate trend analysis for the Philippines — 15 NASA variables across 1,647 municipalities.",
+    "source": "https://github.com/kuyacarlo/case-closed"
   },
   {
     "result": "Participant",
@@ -29,22 +53,6 @@
     "podium": false,
     "description": "Pre-push secret scanning with phone-based approval.",
     "source": "https://github.com/kuyacarlo/bantay"
-  },
-  {
-    "result": "Participant",
-    "project": "Kasigla",
-    "event": "Healthcare Telemetry Hackathon 2026",
-    "podium": false,
-    "description": "Offline blood-pressure tracking and device-to-device handoffs.",
-    "source": "https://github.com/Phasmanastasis/PhasmaFrame"
-  },
-  {
-    "result": "Participant",
-    "project": "SAGE",
-    "event": "MLH Notion MCP Challenge 2026",
-    "podium": false,
-    "description": "MCP co-pilot turns verified curricula into Notion workspaces.",
-    "source": "https://github.com/kuyacarlo/sage-mcp"
   },
   {
     "result": "Participant",
