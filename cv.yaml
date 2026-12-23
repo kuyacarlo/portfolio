@@ -1,0 +1,292 @@
+# Canonical CV source for both the RenderCV PDF and the site data files.
+# Render a PDF with:  rendercv render cv.yaml -pdf public/resume/john-carlo-santos.pdf
+# Regenerate src/data/*.json with:  pnpm sync:cv
+#
+# Extras are consumed by scripts/sync-cv.mjs and ignored by RenderCV.
+# RenderCV's templater only accepts string extras, so composite values are encoded:
+#   links      → JSON string, e.g. links: '{"source":"https://…","live":"https://…"}'
+#   layers     → comma string, e.g. layers: "4,5"
+#   *_bullets  → block scalar (|), one bullet per line
+#   flags      → "true" / "false" strings (print, podium, featured, site)
+cv:
+  name: John Carlo Santos
+  headline: Software and systems engineer
+  location: San Francisco Bulakan, Bulacan
+  email: santos.karlo@outlook.com
+  phone: "+639938650372"
+  social_networks:
+    - network: LinkedIn
+      username: kuyacarlo
+    - network: GitHub
+      username: kuya-carlo
+  sections:
+    Profile:
+      - Software and systems engineer. ETL pipelines, DevSecOps guardrails, agent harnesses. Open to data and DevOps roles.
+    Skills:
+      - label: App & Data
+        layer: "5"
+        details: Python, TypeScript/JavaScript, Go, Dart, SQL, React, Next.js, FastAPI, Flutter, LangGraph, MCP (FastMCP), agentic AI workflows, REST APIs, Pandas, NumPy, ETL pipelines, web scraping
+        resume: Python, FastAPI, Go, TypeScript, React, Next.js
+      - label: Server & DevOps
+        layer: "4"
+        details: Rootless Podman, Docker, PostgreSQL, GitHub Actions / Forgejo CI/CD, Linux hardening (Fedora/Debian), Ansible, pre-commit, Systemd, GPG signing, Grafana and Loki, secrets management, GCP (Cloud Run, Compute Engine), AWS (Lambda, S3), Supabase, Cloudflare Workers/Pages
+        resume: Rootless Podman, PostgreSQL, GitHub Actions and Forgejo CI, Grafana and Loki, secrets management
+      - label: Network
+        layer: "3"
+        details: Netbird mesh, Cloudflare Tunnel, reverse proxies, pfSense, Nginx, LoRaWAN
+        resume: Netbird mesh, Cloudflare Tunnel, reverse proxies, pfSense
+      - label: Firmware & Embedded
+        layer: "2"
+        details: C/C++, ESP32, Arduino, LoRa (SX1278), Linux kernel module packaging, DKMS
+        resume: C/C++, ESP32, Arduino, LoRa (SX1278), Linux kernel module packaging
+      - label: Silicon & Hardware
+        layer: "1"
+        details: Digital logic, perfboard builds, Raspberry Pi
+        resume: Digital logic, perfboard builds, Raspberry Pi
+      - label: People & Leadership
+        layer: "6"
+        details: Org governance, community building, mentorship, public speaking, technical writing
+        resume: Org leadership, governance writing, running student chapters
+    Experience:
+      - company: Millia Labs Pte. Ltd.
+        position: Junior Developer (Independent Contractor)
+        start_date: "2026-07"
+        end_date: "2026-09"
+        highlights:
+          - Developed backend services and integrations, and resolved production issues.
+          - Established separate development and production environments with supporting database migrations and CI/CD workflows.
+          - Migrated CI runners to cloud infrastructure and deployed centralized monitoring across application and infrastructure services.
+      - company: Seekers Guild
+        position: Chief Technology Officer
+        start_date: "2025-05"
+        end_date: present
+        highlights:
+          - Directed organizational technical infrastructure, centralized authentication architecture, and developer mentorship pipelines impacting active student builder communities.
+          - Standardized organization-wide developer tooling, CI/CD quality gates, and git profile security conventions.
+        site_bullets: |
+          Rewrote the org constitution into six governance documents with a staged amendment process.
+          Set enforceable CI coverage targets by tier: core 85, cogs 80, gears 70, experimental 50.
+          Run the org platform on Next.js and TypeScript with event-based routing.
+      - company: CompSciety BulSU
+        position: External Officer
+        start_date: "2025"
+        end_date: present
+        print: "false"
+        highlights:
+          - Supported external communications and partner coordination for student activities.
+      - company: Freelance
+        position: Infrastructure commissions
+        print: "false"
+        highlights:
+          - Built a self-hosted library server for books and comics, reachable from phones behind pfSense.
+    Hackathons & Competitions:
+      - name: WorkSight
+        location: BPI DataWave 2025 — Top 3 Finalist
+        summary: Architected an agentic engine to transform fragmented enterprise metadata into predictive burnout insights; awarded Top 3 out of 100+ teams.
+        event: BPI DataWave 2025
+        result: Top 3 Finalist
+        podium: "true"
+        source: https://github.com/4sightorg/worksight
+        stack: Next.js, Python, Agentic AI, Data Analytics
+        description: Multi-agent workplace analytics predicting burnout and balancing workloads.
+        print: "true"
+        print_title: BPI DataWave 2025 - WorkSight (Top 3 Finalist)
+        print_event: BPI DATAwave - 2025
+        print_bullets: |
+          Architected an agentic workplace intelligence platform transforming fragmented metadata into predictive burnout and productivity insights; selected as Top 3 out of 100+ competing teams.
+      - name: BetterTranspo
+        location: LPU Innoverse 2025 — First Runner Up
+        summary: Crafted a decentralized platform for BEEP™ and Card payments with LoRaWAN, including real-time transport routes, fare estimation, and a fullness meter for passengers.
+        event: LPU Innoverse 2025
+        result: 1st runner up
+        podium: "true"
+        stack: LoRaWAN, decentralized payments
+        description: Transit tracking with fare estimates and passenger sensors.
+      - name: ComplyAIgent
+        location: AMD Developer Hackathon 2026 — Participant
+        summary: Built an agentic DevSecOps compliance engine that ingests regulatory text (PDF/Markdown/scraped) and automatically enforces policies as pre-push guardrails. Designed a three-tier comparator for deduplication, an LLM compactor for rule extraction, and a categorizer (buckets A1–C). Implemented a Go CLI (pg) with Gitleaks + entropy scoring to block high-risk commits locally, plus a LangGraph-powered human-in-the-loop interrupt for medium-risk approvals via FastAPI backend. Containerized with Docker, PostgreSQL for audit trails, and a Next.js dashboard for compliance health visibility.
+        event: AMD Developer Hackathon 2026
+        result: Participant
+        source: https://github.com/liitkud/complyaigent
+        stack: Go, LangGraph, FastAPI, Next.js, Docker, Gitleaks
+        description: Regulatory text compiled into fail-closed DevSecOps hooks.
+        print: "true"
+        print_title: AMD Developer Hackathon 2026 - ComplyAIgent
+        print_event: AMD / Devpost - 2026
+        print_bullets: |
+          Engineered an agentic DevSecOps engine that ingests unstructured regulatory text and compiles policies into fail-closed pre-push git hooks.
+          Built a high-performance Go CLI pairing Gitleaks regex scanning with entropy scoring for local blocks, and a LangGraph human-in-the-loop interrupt for medium-risk approvals.
+      - name: Bantay
+        location: "Authorized to Act: Auth0 for AI Agents — Participant"
+        summary: Built a fail-closed AI pre-push git hook with a two-layer detection pipeline — regex/secretlint for known patterns, Vultr-hosted Qwen LLM for ambiguous findings. Integrated Auth0 CIBA with LangGraph interrupt nodes for async phone approvals on MEDIUM-risk pushes; HIGH-risk commits auto-blocked.
+        event: Auth0 for AI Agents 2026
+        result: Participant
+        source: https://github.com/kuyacarlo/bantay
+        stack: LangGraph, Auth0
+        description: Pre-push secret scanning with phone-based approval.
+      - name: Kasigla
+        location: Healthcare Telemetry Hackathon 2026 — Participant
+        summary: Offline-first hypertension monitoring platform enabling patients to record blood pressure readings offline and execute protocol-buffered, device-to-device handoffs to Barangay Health Workers (BHWs); structured local SQLite persistence and standardized CSV clinical exports for Rural Health Units (RHUs).
+        event: Healthcare Telemetry Hackathon 2026
+        result: Participant
+        source: https://github.com/Phasmanastasis/PhasmaFrame
+        stack: Astro, React, Hono, SQLite, Protocol Buffers, Docker
+        description: Offline blood-pressure tracking and device-to-device handoffs.
+        print: "true"
+        print_title: Kasigla (PhasmaFrame) - Community Health Telemetry
+        print_event: Build Over Nights with AWS Kiro - 2026
+        print_bullets: |
+          Architected an offline-first hypertension monitoring platform enabling patients to record blood pressure readings offline and execute protocol-buffered, device-to-device handoffs to Barangay Health Workers (BHWs).
+          Implemented structured local SQLite persistence and standardized CSV clinical exports formatted for Rural Health Units (RHU).
+      - name: SAGE
+        location: Major League Hacking, Notion MCP Challenge — Participant
+        summary: Developed an autonomous academic orchestrator bridging LLM reasoning with production APIs via MCP, automating personalized Notion workspace construction.
+        event: MLH Notion MCP Challenge 2026
+        result: Participant
+        source: https://github.com/kuyacarlo/sage-mcp
+        stack: Python, FastMCP, LangGraph, Notion API
+        description: MCP co-pilot turns verified curricula into Notion workspaces.
+        print: "true"
+        print_title: Major League Hacking, Notion MCP Challenge - SAGE
+        print_event: MLH Hackathon - 2026
+        print_bullets: |
+          Built an autonomous academic co-pilot using Model Context Protocol (MCP) to ingest CHED-verified university curricula and scaffold tailored semester workspaces in Notion.
+      - name: KLIMA
+        location: UP Data Science Society & Eskwelabs, PJDSC 2025 — Participant
+        summary: Designed a Bronze→Silver→Gold ETL pipeline transforming raw environmental data into localized LGU disaster risk alerts; engineered API interconnectivity and containerized ML inference microservices, piloted in Calumpit, Bulacan.
+        event: PJDSC 2025
+        result: Participant
+        source: https://github.com/Signal-No-5/klima
+        stack: FastAPI, Flutter
+        description: Rainfall and river data drive localized flood alerts.
+      - name: SARAI-SABI
+        location: UPLB, The Innovation Lab & UP Data Science Society — Participant
+        summary: Designed and built a multi-platform tracker for Market Prices, Land Ownership and Pest Prevention for Farmers and Cooperatives.
+        event: UPLB Innovation Lab × UP Data Science Society
+        result: Participant
+        stack: FastAPI, Flutter
+        description: Multi-platform tracker for market prices, land ownership, and pest prevention for farmers and cooperatives.
+      - name: Meowtch
+        location: Computer Science Society — Most Innovative Award
+        summary: This feline social media platform was built to proactively prevent cat aggression by securely exchanging behavioral and temperament data between participating owners. The system uses data analytics to identify and flag potential aggression triggers, promoting better pet management and safety.
+        event: Computer Science Society
+        result: Award
+        stack: Design
+        description: Feline social platform that flags cat-aggression triggers between owners.
+    Projects:
+      - name: ComplyAIgent
+        summary: Agentic DevSecOps compliance engine compiling regulatory text into pre-push guardrails; Go CLI with Gitleaks + entropy scoring and LangGraph human-in-the-loop approvals.
+        description: Agentic DevSecOps compliance engine. AMD Developer Hackathon 2026.
+        layers: "4,5"
+        links: '{"source":"https://github.com/liitkud/complyaigent","live":"https://ferretops.kuyacarlo.workers.dev/"}'
+        featured: "true"
+      - name: andromeda
+        summary: Self-hosted homelab running rootless Podman services, a private Netbird mesh, a Forgejo git forge, and monitoring.
+        description: My homelab. Rootless Podman, a private mesh, my own forge and monitoring.
+        layers: "3,4"
+        links: '{"internal":"/homelab"}'
+        featured: "false"
+      - name: git-profile + ssh-profile
+        summary: Go CLI for switching Git identities, GPG keys and SSH remotes per repository.
+        description: Go CLI for switching Git identities, GPG keys and SSH remotes.
+        layers: "5"
+        links: '{"source":"https://github.com/kuyacarlo/git-profile"}'
+        featured: "false"
+        print: "true"
+        print_title: Git Profile and SSH Profile (git-profile / ssh-profile) [Go]
+        print_text: CLI suite for seamlessly switching multiple Git identities, GPG signing keys, and scoped SSH URLs per repository.
+      - name: WorkSight
+        summary: Agentic engine transforming fragmented enterprise metadata into predictive burnout and productivity insights.
+        description: Agentic engine for workforce burnout and productivity insights.
+        layers: "4,5"
+        links: '{"source":"https://github.com/4sightorg/worksight"}'
+        featured: "true"
+      - name: Kasigla
+        summary: Offline-first hypertension monitoring platform with protocol-buffered device-to-device handoffs to Barangay Health Workers.
+        description: Offline-first hypertension follow-up MVP.
+        layers: "5,6"
+        links: '{"source":"https://github.com/Phasmanastasis/PhasmaFrame"}'
+        featured: "false"
+      - name: BetterBulakan
+        summary: Public utility portal and information transparency hub for the Municipality of Bulakan, Bulacan.
+        description: Civic portal for Bulakan, Bulacan.
+        layers: "5,6"
+        links: '{"source":"https://github.com/kuyacarlo/betterbulakan"}'
+        featured: "true"
+        print: "true"
+        print_title: BetterBulakan [Civic Tech]
+        print_text: Public utility portal and information transparency hub for the Municipality of Bulakan, Bulacan (betterbulakan.org).
+      - name: room-tba
+        summary: Automated campus schedule and room vacancy finder for BulSU students.
+        description: Schedule and room finder for BulSU students.
+        layers: "5,6"
+        links: '{"source":"https://github.com/kuyacarlo/room-tba"}'
+        featured: "false"
+        print: "true"
+        print_title: room-tba [Svelte / Web]
+        print_text: Automated campus schedule and room vacancy finder for BulSU students under the BulSUTools initiative.
+      - name: freestack
+        summary: Curated catalog of free developer tools, student unlocks, and startup tiers with commercial terms.
+        description: Curated list of free developer tools.
+        layers: "6"
+        links: '{"source":"https://github.com/kuyacarlo/awesome-freestack","live":"https://freestack.kuyacarlo.dev"}'
+        featured: "false"
+        print: "true"
+        print_title: freestack (awesome-freestack) [Markdown]
+        print_text: Curated open-source catalog of free developer tools, student unlocks, and startup tiers with commercial terms and limit notes.
+      - name: v4l2loopback-fedora
+        summary: Fedora packaging script and DKMS automation for Video4Linux loopback virtual camera devices.
+        description: Fedora packaging and DKMS automation for a kernel module.
+        layers: "2"
+        links: '{"source":"https://github.com/kuyacarlo/v4l2loopback-fedora"}'
+        featured: "true"
+        print: "true"
+        print_title: v4l2loopback-fedora [DKMS, Shell]
+        print_text: Packaging script and DKMS module automation for Video4Linux loopback virtual camera devices on Fedora Linux.
+      - name: Nutrition API (meal-server)
+        summary: Built an API for serving nutritional facts from various sources onto downstream devices.
+        description: FastAPI service over a nutrition dataset.
+        layers: "4"
+        links: '{"source":"https://github.com/kuyacarlo/nutrition-api"}'
+        featured: "false"
+        print: "true"
+        print_title: Nutrition API (meal-server) [FastAPI, Docker]
+        print_text: High-throughput REST API serving structured nutritional datasets with containerized SQLite.
+      - name: pub-routes
+        summary: Drafted an ETL pipeline to transform LTFRB Transport Routes into a CSV file.
+        description: LTFRB transport routes ETL pipeline.
+        layers: "5"
+        links: '{}'
+        featured: "false"
+        site: "false"
+    Certifications & Trainings:
+      - name: Azure Data Fundamentals & Azure AI Services Workshops
+        date: "2025-05"
+        location: by Pio Balistoy & Ziggy Zulueta
+      - name: Cisco NetAcad — Intro to Cybersecurity
+        date: "2025"
+      - name: Mastercard Cybersecurity Job Simulation (Forage)
+        date: "2025-04"
+      - name: Google Developer Program — BigLake Quick Start Lab, Cloud Engineer Learning Path (CloudSkillsBoost)
+    Speaking Engagements:
+      - name: Git & GitHub Fundamentals
+        org: Computer Science Society BulSU
+        summary: Delivered a hands-on session covering version control fundamentals, branching workflows, and collaborative Git practices for student developers.
+      - name: Web Development Basics (HTML & CSS)
+        org: Seekers Guild
+        summary: Taught foundational front-end concepts, guiding participants through building and structuring their first static web pages.
+      - name: Quality Checks for Devs and Data Pros
+        org: Data Engineering Pilipinas
+    Leadership & Involvement:
+      - name: Google Cloud Innovator & Community Member | NVIDIA Developer Community Member
+      - name: Seekers Guild — CTO (2025–Present)
+        print: "false"
+      - name: Computer Science Society BulSU — Cybersecurity Associate (2026–Present), External Officer (2025)
+      - name: BulSU Microsoft Student Community — Creatives Officer (2024), Member (2025–Present)
+    Education:
+      - institution: Bulacan State University
+        degree: BS
+        area: Computer Engineering
+        location: Malolos, Bulacan
+        start_date: "2024"
+        end_date: "2028"

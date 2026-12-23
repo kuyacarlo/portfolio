@@ -1,11 +1,29 @@
 {
   "skills": [
-    { "label": "Languages", "text": "Python, TypeScript/JavaScript, Go, Dart, SQL, Bash/Shell" },
-    { "label": "Backend and AI", "text": "FastAPI, LangGraph, Model Context Protocol (MCP / FastMCP), agentic AI workflows, REST APIs" },
-    { "label": "Data Engineering", "text": "PostgreSQL, Pandas, NumPy, ETL pipelines (Bronze-Silver-Gold), web scraping (BeautifulSoup4, HTTPX)" },
-    { "label": "Infrastructure and DevOps", "text": "Podman (rootless/Quadlets), Docker, GitHub Actions / Forgejo CI/CD, Linux hardening (Fedora/Debian), Ansible, pre-commit, Systemd, GPG signing" },
-    { "label": "Cloud Architecture", "text": "Google Cloud Platform (Cloud Run, Compute Engine), AWS (Lambda, S3), Supabase, Cloudflare Workers/Pages" },
-    { "label": "Frontend and Mobile", "text": "React, Next.js (App Router), TailwindCSS, Flutter, Material Design" }
+    {
+      "label": "App & Data",
+      "text": "Python, TypeScript/JavaScript, Go, Dart, SQL, React, Next.js, FastAPI, Flutter, LangGraph, MCP (FastMCP), agentic AI workflows, REST APIs, Pandas, NumPy, ETL pipelines, web scraping"
+    },
+    {
+      "label": "Server & DevOps",
+      "text": "Rootless Podman, Docker, PostgreSQL, GitHub Actions / Forgejo CI/CD, Linux hardening (Fedora/Debian), Ansible, pre-commit, Systemd, GPG signing, Grafana and Loki, secrets management, GCP (Cloud Run, Compute Engine), AWS (Lambda, S3), Supabase, Cloudflare Workers/Pages"
+    },
+    {
+      "label": "Network",
+      "text": "Netbird mesh, Cloudflare Tunnel, reverse proxies, pfSense, Nginx, LoRaWAN"
+    },
+    {
+      "label": "Firmware & Embedded",
+      "text": "C/C++, ESP32, Arduino, LoRa (SX1278), Linux kernel module packaging, DKMS"
+    },
+    {
+      "label": "Silicon & Hardware",
+      "text": "Digital logic, perfboard builds, Raspberry Pi"
+    },
+    {
+      "label": "People & Leadership",
+      "text": "Org governance, community building, mentorship, public speaking, technical writing"
+    }
   ],
   "experience": [
     {
@@ -20,8 +38,8 @@
     },
     {
       "org": "Seekers Guild",
-      "role": "Chief Technology Officer (CTO)",
-      "dates": "May 2025 - May 2026",
+      "role": "Chief Technology Officer",
+      "dates": "May 2025 - present",
       "bullets": [
         "Directed organizational technical infrastructure, centralized authentication architecture, and developer mentorship pipelines impacting active student builder communities.",
         "Standardized organization-wide developer tooling, CI/CD quality gates, and git profile security conventions."
@@ -30,12 +48,11 @@
   ],
   "hackathons": [
     {
-      "title": "Kasigla (PhasmaFrame) - Community Health Telemetry",
-      "event": "Build Over Nights with AWS Kiro - 2026",
-      "stack": "Astro, React, Hono, SQLite, Protocol Buffers, Docker",
+      "title": "BPI DataWave 2025 - WorkSight (Top 3 Finalist)",
+      "event": "BPI DATAwave - 2025",
+      "stack": "Next.js, Python, Agentic AI, Data Analytics",
       "bullets": [
-        "Architected an offline-first hypertension monitoring platform enabling patients to record blood pressure readings offline and execute protocol-buffered, device-to-device handoffs to Barangay Health Workers (BHWs).",
-        "Implemented structured local SQLite persistence and standardized CSV clinical exports formatted for Rural Health Units (RHU)."
+        "Architected an agentic workplace intelligence platform transforming fragmented metadata into predictive burnout and productivity insights; selected as Top 3 out of 100+ competing teams."
       ]
     },
     {
@@ -48,11 +65,12 @@
       ]
     },
     {
-      "title": "BPI DataWave 2025 - WorkSight (Top 3 Finalist)",
-      "event": "BPI DATAwave - 2025",
-      "stack": "Next.js, Python, Agentic AI, Data Analytics",
+      "title": "Kasigla (PhasmaFrame) - Community Health Telemetry",
+      "event": "Build Over Nights with AWS Kiro - 2026",
+      "stack": "Astro, React, Hono, SQLite, Protocol Buffers, Docker",
       "bullets": [
-        "Architected an agentic workplace intelligence platform transforming fragmented metadata into predictive burnout and productivity insights; selected as Top 3 out of 100+ competing teams."
+        "Architected an offline-first hypertension monitoring platform enabling patients to record blood pressure readings offline and execute protocol-buffered, device-to-device handoffs to Barangay Health Workers (BHWs).",
+        "Implemented structured local SQLite persistence and standardized CSV clinical exports formatted for Rural Health Units (RHU)."
       ]
     },
     {
@@ -65,16 +83,35 @@
     }
   ],
   "projects": [
-    { "title": "Git Profile and SSH Profile (git-profile / ssh-profile) [Go]", "text": "CLI suite for seamlessly switching multiple Git identities, GPG signing keys, and scoped SSH URLs per repository." },
-    { "title": "room-tba [Svelte / Web]", "text": "Automated campus schedule and room vacancy finder for BulSU students under the BulSUTools initiative." },
-    { "title": "BetterBulakan [Civic Tech]", "text": "Public utility portal and information transparency hub for the Municipality of Bulakan, Bulacan (betterbulakan.org)." },
-    { "title": "freestack (awesome-freestack) [Markdown]", "text": "Curated open-source catalog of free developer tools, student unlocks, and startup tiers with commercial terms and limit notes." },
-    { "title": "v4l2loopback-fedora [DKMS, Shell]", "text": "Packaging script and DKMS module automation for Video4Linux loopback virtual camera devices on Fedora Linux." },
-    { "title": "Nutrition API (meal-server) [FastAPI, Docker]", "text": "High-throughput REST API serving structured nutritional datasets with containerized SQLite." }
+    {
+      "title": "Git Profile and SSH Profile (git-profile / ssh-profile) [Go]",
+      "text": "CLI suite for seamlessly switching multiple Git identities, GPG signing keys, and scoped SSH URLs per repository."
+    },
+    {
+      "title": "BetterBulakan [Civic Tech]",
+      "text": "Public utility portal and information transparency hub for the Municipality of Bulakan, Bulacan (betterbulakan.org)."
+    },
+    {
+      "title": "room-tba [Svelte / Web]",
+      "text": "Automated campus schedule and room vacancy finder for BulSU students under the BulSUTools initiative."
+    },
+    {
+      "title": "freestack (awesome-freestack) [Markdown]",
+      "text": "Curated open-source catalog of free developer tools, student unlocks, and startup tiers with commercial terms and limit notes."
+    },
+    {
+      "title": "v4l2loopback-fedora [DKMS, Shell]",
+      "text": "Packaging script and DKMS module automation for Video4Linux loopback virtual camera devices on Fedora Linux."
+    },
+    {
+      "title": "Nutrition API (meal-server) [FastAPI, Docker]",
+      "text": "High-throughput REST API serving structured nutritional datasets with containerized SQLite."
+    }
   ],
   "speaking": [
     "Git & GitHub Fundamentals - Computer Science Society BulSU",
-    "Web Development Basics (HTML & CSS) - Seekers Guild"
+    "Web Development Basics (HTML & CSS) - Seekers Guild",
+    "Quality Checks for Devs and Data Pros - Data Engineering Pilipinas"
   ],
   "leadership": [
     "Google Cloud Innovator & Community Member | NVIDIA Developer Community Member",
@@ -91,6 +128,6 @@
     "Azure Data Fundamentals & Azure AI Services Workshops (May 2025, by Pio Balistoy & Ziggy Zulueta)",
     "Cisco NetAcad - Intro to Cybersecurity (2025)",
     "Mastercard Cybersecurity Job Simulation (Forage) (Apr 2025)",
-    "Google Developer Program - BigLake Qwik Start Lab, Cloud Engineer Learning Path (CloudSkillsBoost)"
+    "Google Developer Program - BigLake Quick Start Lab, Cloud Engineer Learning Path (CloudSkillsBoost)"
   ]
 }
