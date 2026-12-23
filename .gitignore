@@ -29,3 +29,6 @@ pnpm-debug.log*
 # test output
 test-results/
 playwright-report/
+
+# rendercv generated output
+rendercv_output/

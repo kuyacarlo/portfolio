@@ -7,8 +7,9 @@
     "node": ">=22.12.0"
   },
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
+    "dev": "node scripts/sync-cv.mjs && astro dev",
+    "build": "node scripts/sync-cv.mjs && astro build",
+    "sync:cv": "node scripts/sync-cv.mjs",
     "preview": "astro preview",
     "astro": "astro",
     "test": "vitest run",
@@ -26,7 +27,8 @@
     "@axe-core/playwright": "^4.14.0",
     "@playwright/test": "1.58.2",
     "vitest": "^5.0.3",
-    "wrangler": "^4.113.0"
+    "wrangler": "^4.113.0",
+    "yaml": "^2.9.1"
   },
   "pnpm": {
     "onlyBuiltDependencies": [
