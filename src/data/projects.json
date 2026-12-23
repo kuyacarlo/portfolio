@@ -39,7 +39,7 @@
     },
     {
       "name": "WorkSight",
-      "description": "Agentic engine for workforce burnout and productivity insights.",
+      "description": "Agentic engine for workforce burnout and productivity insights. Top 3, BPI DataWave 2025.",
       "layers": [
         4,
         5
@@ -50,8 +50,34 @@
       "featured": true
     },
     {
+      "name": "SAGE",
+      "description": "MCP co-pilot that turns CHED-verified curricula into Notion semester workspaces. MLH Notion MCP Challenge 2026.",
+      "layers": [
+        5,
+        6
+      ],
+      "links": {
+        "live": "https://sage.kuyacarlo.dev",
+        "source": "https://github.com/kuyacarlo/sage-mcp"
+      },
+      "featured": true
+    },
+    {
+      "name": "Case Closed",
+      "description": "Climate trend detective for the Philippines — 15 NASA variables across 1,647 municipalities. NASA Space Apps 2026.",
+      "layers": [
+        4,
+        5
+      ],
+      "links": {
+        "live": "https://caseclosed.kuyacarlo.dev",
+        "source": "https://github.com/kuyacarlo/case-closed"
+      },
+      "featured": true
+    },
+    {
       "name": "Kasigla",
-      "description": "Offline-first hypertension follow-up MVP.",
+      "description": "Offline-first hypertension monitoring with device-to-device handoffs for barangay health workers.",
       "layers": [
         5,
         6
@@ -59,7 +85,7 @@
       "links": {
         "source": "https://github.com/Phasmanastasis/PhasmaFrame"
       },
-      "featured": false
+      "featured": true
     },
     {
       "name": "BetterBulakan",
@@ -107,6 +133,17 @@
         "source": "https://github.com/kuyacarlo/v4l2loopback-fedora"
       },
       "featured": true
+    },
+    {
+      "name": "quadlet-compose",
+      "description": "Run Podman Compose stacks as systemd user services — Go generator plus CLI.",
+      "layers": [
+        4
+      ],
+      "links": {
+        "source": "https://github.com/kuyacarlo/quadlet-compose"
+      },
+      "featured": false
     },
     {
       "name": "nutrition-api",
