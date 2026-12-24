@@ -40,6 +40,6 @@ describe('featuredProjects', () => {
     const featured = featuredProjects(projectContent.projects);
     const expected = projectContent.projects.filter((p) => p.featured).map((p) => p.name);
     expect(featured.map((p) => p.name)).toEqual(expected);
-    expect(featured).toHaveLength(7);
+    expect(featured).toHaveLength(expected.length);
   });
 });

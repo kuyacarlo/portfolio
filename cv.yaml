@@ -173,6 +173,42 @@ cv:
         result: Award
         stack: Design
         description: Feline social platform that flags cat-aggression triggers between owners.
+      - name: DecisionGuard
+        location: CodeGeist 2026 (Atlassian Forge) — Participant
+        summary: Decision ledger for Jira issues that links standing Confluence ADRs to tickets, flags contradictions, and exposes Rovo agents and MCP tools to enforce decisions before code ships.
+        event: CodeGeist 2026 (Atlassian Forge)
+        result: Participant
+        podium: "false"
+        source: https://github.com/kuyacarlo/decisionguard
+        stack: Atlassian Forge, Rovo, MCP, Jira, Confluence
+        description: Decision ledger on Jira with Rovo agent and MCP drift gate.
+      - name: ComplianceChain
+        location: CodeGeist 2026 (Atlassian Forge) — Participant
+        summary: Pre-ship compliance evidence gate for Jira that audits tickets against current SOP versions and independent review, flagging stale links, self-approvals, and missing sign-offs.
+        event: CodeGeist 2026 (Atlassian Forge)
+        result: Participant
+        podium: "false"
+        source: https://github.com/kuyacarlo/compliancechain
+        stack: Atlassian Forge, Rovo, MCP, Jira, Confluence
+        description: Pre-ship compliance evidence gate citing stale SOPs and self-approvals.
+      - name: DealBlocker Radar
+        location: CodeGeist 2026 (Atlassian Forge) — Participant
+        summary: Precedent radar for stalled JSM approvals that surfaces similar resolved tickets and policy pages with cited confidence, names the original approver, and drafts a handoff brief.
+        event: CodeGeist 2026 (Atlassian Forge)
+        result: Participant
+        podium: "false"
+        source: https://github.com/kuyacarlo/dealblocker
+        stack: Atlassian Forge, Rovo, MCP, Jira Service Management
+        description: Precedent radar for stalled JSM approvals.
+      - name: Photo Backstory
+        location: UGREEN Hackathon 2026 (AI NAS) — Participant
+        summary: UGOS AI Skill for UGREEN AI NAS that pairs scanned photos with their handwritten backs, reads the notes on-device, and files names, dates, and places only after approval.
+        event: UGREEN Hackathon 2026 (AI NAS)
+        result: Participant
+        podium: "false"
+        source: https://forge.kuyacarlo.dev/kuyacarlo/photo-backstory
+        stack: UGOS AI Skill, vision-ocr, vision-vlm
+        description: Pairs scanned photos with handwritten backs and files approved metadata on-device.
     Projects:
       - name: ComplyAIgent
         summary: Agentic DevSecOps compliance engine compiling regulatory text into pre-push guardrails; Go CLI with Gitleaks + entropy scoring and LangGraph human-in-the-loop approvals.

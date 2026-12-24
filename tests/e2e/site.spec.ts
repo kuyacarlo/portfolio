@@ -77,14 +77,15 @@ test.describe('phone only', () => {
   test('show all expands and collapses projects and competitions', async ({ page }) => {
     await page.goto('/');
     const cards = page.locator('.phone-project-card:visible');
-    await expect(cards).toHaveCount(7);
+    const initial = await cards.count();
+    expect(initial).toBeGreaterThan(0);
     const projects = page.locator('[data-expand-projects]');
     await projects.click();
     await expect(projects).toHaveAttribute('aria-expanded', 'true');
     await expect(projects).toHaveText('SHOW FEWER');
-    expect(await cards.count()).toBeGreaterThan(7);
+    expect(await cards.count()).toBeGreaterThan(initial);
     await projects.click();
-    await expect(cards).toHaveCount(7);
+    await expect(cards).toHaveCount(initial);
 
     const results = page.locator('.phone-result-card:visible');
     await expect(results).toHaveCount(2);

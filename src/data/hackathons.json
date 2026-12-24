@@ -1,6 +1,6 @@
 [
   {
-    "result": "Top 3 finalist",
+    "result": "Top 3 Finalist",
     "project": "WorkSight",
     "event": "BPI DataWave 2025",
     "podium": true,
@@ -16,35 +16,11 @@
   },
   {
     "result": "Participant",
-    "project": "Kasigla",
-    "event": "Build Over Nights with AWS Kiro 2026",
-    "podium": false,
-    "description": "Offline-first hypertension monitoring — protobuf handoffs to barangay health workers, SQLite, CSV exports for RHUs.",
-    "source": "https://github.com/Phasmanastasis/PhasmaFrame"
-  },
-  {
-    "result": "Participant",
     "project": "ComplyAIgent",
-    "event": "AMD Developer Hackathon 2026 (Devpost)",
+    "event": "AMD Developer Hackathon 2026",
     "podium": false,
-    "description": "Regulatory text compiled into fail-closed DevSecOps hooks — Go CLI plus LangGraph approvals.",
+    "description": "Regulatory text compiled into fail-closed DevSecOps hooks.",
     "source": "https://github.com/liitkud/complyaigent"
-  },
-  {
-    "result": "Participant",
-    "project": "SAGE",
-    "event": "MLH Notion MCP Challenge 2026",
-    "podium": false,
-    "description": "MCP co-pilot turns CHED-verified curricula into Notion workspaces.",
-    "source": "https://github.com/kuyacarlo/sage-mcp"
-  },
-  {
-    "result": "Participant",
-    "project": "Case Closed",
-    "event": "NASA Space Apps 2026",
-    "podium": false,
-    "description": "Climate trend analysis for the Philippines — 15 NASA variables across 1,647 municipalities.",
-    "source": "https://github.com/kuyacarlo/case-closed"
   },
   {
     "result": "Participant",
@@ -53,6 +29,22 @@
     "podium": false,
     "description": "Pre-push secret scanning with phone-based approval.",
     "source": "https://github.com/kuyacarlo/bantay"
+  },
+  {
+    "result": "Participant",
+    "project": "Kasigla",
+    "event": "Healthcare Telemetry Hackathon 2026",
+    "podium": false,
+    "description": "Offline blood-pressure tracking and device-to-device handoffs.",
+    "source": "https://github.com/Phasmanastasis/PhasmaFrame"
+  },
+  {
+    "result": "Participant",
+    "project": "SAGE",
+    "event": "MLH Notion MCP Challenge 2026",
+    "podium": false,
+    "description": "MCP co-pilot turns verified curricula into Notion workspaces.",
+    "source": "https://github.com/kuyacarlo/sage-mcp"
   },
   {
     "result": "Participant",
@@ -75,5 +67,37 @@
     "event": "Computer Science Society",
     "podium": false,
     "description": "Feline social platform that flags cat-aggression triggers between owners."
+  },
+  {
+    "result": "Participant",
+    "project": "DecisionGuard",
+    "event": "CodeGeist 2026 (Atlassian Forge)",
+    "podium": false,
+    "description": "Decision ledger on Jira with Rovo agent and MCP drift gate.",
+    "source": "https://github.com/kuyacarlo/decisionguard"
+  },
+  {
+    "result": "Participant",
+    "project": "ComplianceChain",
+    "event": "CodeGeist 2026 (Atlassian Forge)",
+    "podium": false,
+    "description": "Pre-ship compliance evidence gate citing stale SOPs and self-approvals.",
+    "source": "https://github.com/kuyacarlo/compliancechain"
+  },
+  {
+    "result": "Participant",
+    "project": "DealBlocker Radar",
+    "event": "CodeGeist 2026 (Atlassian Forge)",
+    "podium": false,
+    "description": "Precedent radar for stalled JSM approvals.",
+    "source": "https://github.com/kuyacarlo/dealblocker"
+  },
+  {
+    "result": "Participant",
+    "project": "Photo Backstory",
+    "event": "UGREEN Hackathon 2026 (AI NAS)",
+    "podium": false,
+    "description": "Pairs scanned photos with handwritten backs and files approved metadata on-device.",
+    "source": "https://forge.kuyacarlo.dev/kuyacarlo/photo-backstory"
   }
 ]
