@@ -1,0 +1,53 @@
+---
+import Layout from '../layouts/Layout.astro';
+import printResume from '../data/resume-print.json';
+
+// Entries are "Talk title - Organization"; split on the first separator only.
+const talks = printResume.speaking.map((entry) => {
+  const [title, ...rest] = entry.split(' - ');
+  return { title, org: rest.join(' - ') };
+});
+
+// Cal.com embed URL from environment
+const bookingUrl = import.meta.env.PUBLIC_BOOKING_URL ?? 'https://cal.com/kuyacarlo';
+---
+
+<Layout active="speak" title="Talks — John Carlo Santos" description="Talks and speaking engagements by John Carlo Santos.">
+  <main id="main">
+    <section class="region speak-hero" aria-labelledby="speak-title">
+      <h1 id="speak-title">Talks</h1>
+    </section>
+
+    <section class="region" aria-label="Speaking engagements">
+      <ul class="talks">
+        {talks.map((talk) => (
+          <li class="talk">
+            <span class="talk-title">{talk.title}</span>
+            {talk.org && <span class="talk-org">{talk.org}</span>}
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="region book-embed" aria-labelledby="book-when">
+      <div class="book-step-row">
+        <h2 id="book-when" class="book-step">Let's talk</h2>
+        <a href={bookingUrl} target="_blank" rel="noopener noreferrer">open {bookingUrl}</a>
+      </div>
+      <iframe src={bookingUrl} title="Book a talk with John Carlo Santos" loading="lazy"></iframe>
+    </section>
+  </main>
+</Layout>
+
+<style>
+  .speak-hero { padding: var(--space-5) var(--gutter); }
+  .speak-hero h1 { margin: 0; font: var(--type-page-title); letter-spacing: var(--track-tight); }
+  .talks { margin: 0; padding: 0; list-style: none; }
+  .talk { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-3); padding: var(--space-3) var(--gutter); border-bottom: var(--rule); }
+  .talk:last-child { border-bottom: 0; }
+  .talk-title { flex: 1 1 18rem; min-width: 0; font: var(--type-card); letter-spacing: var(--track-tight); }
+  .talk-org { flex: 0 1 auto; min-width: 0; font: var(--type-label); color: var(--muted); text-transform: uppercase; }
+  .book-embed { flex: 2 1 560px; min-width: 0; display: flex; flex-direction: column; border-left: var(--rule); }
+  .book-embed h2 { margin: 0; font: var(--type-lead); }
+  .book-embed iframe { display: block; flex: 1 0 auto; width: 100%; min-height: 720px; border: 0; background: var(--paper); }
+</style>
