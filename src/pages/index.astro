@@ -16,9 +16,11 @@ const featured = new Set(selectedWork.map((project) => project.name));
 const pad = (n: number) => String(n).padStart(2, '0');
 
 const podiums = hackathons.filter((item) => item.podium);
-const results = [...podiums, ...hackathons.filter((item) => !item.podium)];
-// The two podiums lead; with no podium yet, the first two results stand in.
-const shownResults = podiums.length > 0 ? podiums : results.slice(0, 2);
+const awards = hackathons.filter((item) => !item.podium && item.award);
+const highlighted = [...podiums, ...awards];
+const results = [...highlighted, ...hackathons.filter((item) => !item.podium && !item.award)];
+// Podiums and awards lead; with neither yet, the first two results stand in.
+const shownResults = highlighted.length > 0 ? highlighted : results.slice(0, 2);
 const shownSet = new Set(shownResults);
 // Notes about the notes system (tagged `meta`) stay on /notes, not the home page.
 const featuredNotes = (await getPosts()).filter((note) => !note.tags.includes('meta')).slice(0, 3);
@@ -117,7 +119,7 @@ const nowCells = [
         </div>
         <ul class="results desk">
           {shownResults.map((item) => (
-            <li class:list={['result', { podium: item.podium }]}>
+            <li class:list={['result', { podium: item.podium, award: item.award, highlighted: item.podium || item.award }]}>
               <span class="r-place">{item.result}</span>
               <span class="r-project-copy">
                 {item.source ? <a class="r-project" href={item.source} target="_blank" rel="noopener noreferrer">{item.project}</a> : <span class="r-project">{item.project}</span>}
@@ -130,7 +132,7 @@ const nowCells = [
         <div class="phone hacks-phone">
           <ul id="phone-results">
             {results.map((item) => (
-              <li class:list={['phone-result-card', { podium: item.podium, 'phone-result-extra': !shownSet.has(item) }]} hidden={!shownSet.has(item)}>
+              <li class:list={['phone-result-card', { podium: item.podium, award: item.award, highlighted: item.podium || item.award, 'phone-result-extra': !shownSet.has(item) }]} hidden={!shownSet.has(item)}>
                 <span class="r-place">{item.result}</span>
                 <span>{item.source ? <a href={item.source} target="_blank" rel="noopener noreferrer"><b>{item.project}</b></a> : <b>{item.project}</b>} · {item.event}</span>
                 {item.description && <span class="phone-result-writeup">{item.description}</span>}
@@ -263,8 +265,8 @@ const nowCells = [
   .work-head > * { padding-block: 10px; font-size: 12px; }
   .c-nums { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); text-align: center; }
   .work-row:not(.work-head) .c-name { font: var(--type-card); letter-spacing: -0.01em; }
-  .project-primary-link { text-decoration-thickness: 1px; text-underline-offset: 3px; }
-  .project-primary-link:hover { text-decoration-thickness: 2px; }
+  .project-primary-link { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  .project-primary-link:hover { color: var(--ink); text-decoration-thickness: 2px; }
   /* A plain link, not a black box: inversion stays for podiums, the current page and contact. */
   .region-all { display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; }
   .work-row:not(.work-head) .c-desc { font: var(--type-body); line-height: 1.5; }
@@ -283,14 +285,14 @@ const nowCells = [
   .result .r-project { width: fit-content; font: 800 18px/1.3 var(--font-display); }
   .result a.r-project { text-decoration-thickness: 1px; text-underline-offset: 3px; }
   .result a.r-project:hover { text-decoration-thickness: 2px; }
-  /* Blue fails on black, so podium names stay paper-on-ink and keep the underline. */
-  .result.podium a.r-project, .result.podium a.r-project:hover { color: var(--solid-text); }
-  .result.podium a.r-project:focus-visible { outline-color: var(--solid-text); }
+  /* Blue fails on black, so highlighted names stay paper-on-ink and keep the underline. */
+  .result.highlighted a.r-project, .result.highlighted a.r-project:hover { color: var(--solid-text); }
+  .result.highlighted a.r-project:focus-visible { outline-color: var(--solid-text); }
   .result .r-writeup { font: 400 14px/1.4 var(--font-text); }
   .result .r-event { flex: 1 1 180px; font: 400 15px/1.4 var(--font-text); }
-  .podium { background: var(--solid); color: var(--solid-text); }
-  .result.podium .r-place { font-weight: 700; }
-  .result.podium + .result.podium { border-top: var(--rule-on-ink); }
+  .podium, .highlighted { background: var(--solid); color: var(--solid-text); }
+  .result.highlighted .r-place { font-weight: 700; }
+  .result.highlighted + .result.highlighted { border-top: var(--rule-on-ink); }
 
   .side.stats { flex-basis: 320px; display: flex; flex-direction: column; }
   .stat { flex: 1 1 0; display: flex; flex-direction: column; justify-content: flex-end; gap: var(--space-1); margin: 0; padding: var(--space-4) var(--gutter); }
@@ -372,7 +374,8 @@ const nowCells = [
     .card-title { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
     .card-title h3 { min-width: 0; overflow-wrap: anywhere; margin: 0; font: 800 20px/1.2 var(--font-display); letter-spacing: -0.01em; }
     /* Inline padding grows the tap area to 44px without moving the line. */
-    .card-title h3 a { display: inline; min-height: 0; margin: 0; padding-block: 10px; font: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    .card-title h3 a { display: inline; color: var(--ink); min-height: 0; margin: 0; padding-block: 10px; font: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    .card-title h3 a:hover { color: var(--ink); text-decoration-thickness: 2px; }
     .card-title a { flex-shrink: 0; display: inline-flex; align-items: center; min-height: 44px; margin-block: -10px; font: 400 13px/1 var(--font-mono); }
     .phone-project-card p { overflow-wrap: anywhere; margin: 0; font: 400 15px/1.45 var(--font-text); }
     .featured-note { flex-direction: column; gap: var(--space-2); padding-block: var(--space-3); }
@@ -396,13 +399,13 @@ const nowCells = [
     .side.stats { border-bottom: 0; }
     .stat { border-bottom: var(--rule); }
     .stat + .stat.on-ink { border-bottom: var(--rule-on-ink); }
-    .phone-result-card.podium { border-bottom-color: var(--solid-text); }
+    .phone-result-card.highlighted { border-bottom-color: var(--solid-text); }
     .stat-label { font-size: 12px; }
     .phone-result-card { display: flex; flex-direction: column; gap: var(--space-1); padding: var(--space-3) var(--gutter); border-bottom: var(--rule); font: 400 15px/1.5 var(--font-text); }
     .phone-result-card .r-place { font: 700 11px/1.3 var(--font-mono); text-transform: uppercase; }
     .phone-result-card b { font: 800 17px/1.3 var(--font-display); }
     .phone-result-card a { padding-block: 12px; }
-    .phone-result-card.podium a { color: var(--solid-text); }
+    .phone-result-card.highlighted a { color: var(--solid-text); }
     .phone-result-writeup { font: 400 14px/1.5 var(--font-text); }
 
     .now-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto; }

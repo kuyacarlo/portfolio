@@ -3,7 +3,8 @@ import Layout from '../layouts/Layout.astro';
 import hackathons from '../data/hackathons.json';
 
 const podiums = hackathons.filter((item) => item.podium);
-const results = [...podiums, ...hackathons.filter((item) => !item.podium)];
+const awards = hackathons.filter((item) => !item.podium && item.award);
+const results = [...podiums, ...awards, ...hackathons.filter((item) => !item.podium && !item.award)];
 ---
 
 <Layout title="Hackathons — John Carlo Santos" description="Hackathon projects and results by John Carlo Santos.">
@@ -15,7 +16,7 @@ const results = [...podiums, ...hackathons.filter((item) => !item.podium)];
     <section class="region" aria-label="All hackathon results">
       <ul class="results">
         {results.map((item) => (
-          <li class:list={['result', { podium: item.podium }]}>
+          <li class:list={['result', { podium: item.podium, award: item.award, highlighted: item.podium || item.award }]}>
             <span class="r-place">{item.result}</span>
             <span class="r-project-copy">
               {item.source ? <a class="r-project" href={item.source} target="_blank" rel="noopener noreferrer">{item.project}</a> : <span class="r-project">{item.project}</span>}
@@ -41,14 +42,14 @@ const results = [...podiums, ...hackathons.filter((item) => !item.podium)];
   .result .r-project { width: fit-content; font: 800 18px/1.3 var(--font-display); }
   .result a.r-project { text-decoration-thickness: 1px; text-underline-offset: 3px; }
   .result a.r-project:hover { text-decoration-thickness: 2px; }
-  /* Blue fails on black, so podium names stay paper-on-ink and keep the underline. */
-  .result.podium a.r-project, .result.podium a.r-project:hover { color: var(--solid-text); }
-  .result.podium a.r-project:focus-visible { outline-color: var(--solid-text); }
+  /* Blue fails on black, so highlighted names stay paper-on-ink and keep the underline. */
+  .result.highlighted a.r-project, .result.highlighted a.r-project:hover { color: var(--solid-text); }
+  .result.highlighted a.r-project:focus-visible { outline-color: var(--solid-text); }
   .result .r-writeup { font: 400 14px/1.4 var(--font-text); }
   .result .r-event { flex: 1 1 180px; font: 400 15px/1.4 var(--font-text); }
-  .podium { background: var(--solid); color: var(--solid-text); }
-  .result.podium .r-place { font-weight: 700; }
-  .result.podium + .result.podium { border-top: var(--rule-on-ink); }
+  .podium, .highlighted { background: var(--solid); color: var(--solid-text); }
+  .result.highlighted .r-place { font-weight: 700; }
+  .result.highlighted + .result.highlighted { border-top: var(--rule-on-ink); }
   @media (max-width: 767px) {
     .result { display: block; padding-block: var(--space-1); }
     .result > * { display: block; padding: var(--space-1) var(--gutter); }

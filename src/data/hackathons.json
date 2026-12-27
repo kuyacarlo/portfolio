@@ -4,6 +4,7 @@
     "project": "WorkSight",
     "event": "BPI DataWave 2025",
     "podium": true,
+    "award": false,
     "description": "Multi-agent workplace analytics predicting burnout and balancing workloads.",
     "source": "https://github.com/4sightorg/worksight"
   },
@@ -12,6 +13,7 @@
     "project": "BetterTranspo",
     "event": "LPU Innoverse 2025",
     "podium": true,
+    "award": false,
     "description": "Transit tracking with fare estimates and passenger sensors."
   },
   {
@@ -19,6 +21,7 @@
     "project": "ComplyAIgent",
     "event": "AMD Developer Hackathon 2026",
     "podium": false,
+    "award": false,
     "description": "Regulatory text compiled into fail-closed DevSecOps hooks.",
     "source": "https://github.com/liitkud/complyaigent"
   },
@@ -27,14 +30,16 @@
     "project": "Bantay",
     "event": "Auth0 for AI Agents 2026",
     "podium": false,
+    "award": false,
     "description": "Pre-push secret scanning with phone-based approval.",
     "source": "https://github.com/kuyacarlo/bantay"
   },
   {
     "result": "Participant",
     "project": "Kasigla",
-    "event": "Healthcare Telemetry Hackathon 2026",
+    "event": "AWS Build Over Nights, Health & Well-being track",
     "podium": false,
+    "award": false,
     "description": "Offline blood-pressure tracking and device-to-device handoffs.",
     "source": "https://github.com/Phasmanastasis/PhasmaFrame"
   },
@@ -43,6 +48,7 @@
     "project": "SAGE",
     "event": "MLH Notion MCP Challenge 2026",
     "podium": false,
+    "award": false,
     "description": "MCP co-pilot turns verified curricula into Notion workspaces.",
     "source": "https://github.com/kuyacarlo/sage-mcp"
   },
@@ -51,13 +57,16 @@
     "project": "Case Closed",
     "event": "NASA Space Apps 2026",
     "podium": false,
-    "description": "Climate trend-analysis platform across 1,647 Philippine municipalities."
+    "award": false,
+    "description": "Climate trend-analysis platform across 1,647 Philippine municipalities.",
+    "source": "https://github.com/kuyacarlo/case-closed"
   },
   {
     "result": "Participant",
     "project": "KLIMA",
     "event": "PJDSC 2025",
     "podium": false,
+    "award": false,
     "description": "Rainfall and river data drive localized flood alerts.",
     "source": "https://github.com/Signal-No-5/klima"
   },
@@ -66,6 +75,7 @@
     "project": "SARAI-SABI",
     "event": "UPLB Innovation Lab × UP Data Science Society",
     "podium": false,
+    "award": false,
     "description": "Multi-platform tracker for market prices, land ownership, and pest prevention for farmers and cooperatives."
   },
   {
@@ -73,6 +83,7 @@
     "project": "Meowtch",
     "event": "Computer Science Society",
     "podium": false,
+    "award": true,
     "description": "Feline social platform that flags cat-aggression triggers between owners."
   },
   {
@@ -80,6 +91,7 @@
     "project": "DecisionGuard",
     "event": "CodeGeist 2026 (Atlassian Forge)",
     "podium": false,
+    "award": false,
     "description": "Decision ledger on Jira with Rovo agent and MCP drift gate.",
     "source": "https://github.com/kuyacarlo/decisionguard"
   },
@@ -88,6 +100,7 @@
     "project": "ComplianceChain",
     "event": "CodeGeist 2026 (Atlassian Forge)",
     "podium": false,
+    "award": false,
     "description": "Pre-ship compliance evidence gate citing stale SOPs and self-approvals.",
     "source": "https://github.com/kuyacarlo/compliancechain"
   },
@@ -96,6 +109,7 @@
     "project": "DealBlocker Radar",
     "event": "CodeGeist 2026 (Atlassian Forge)",
     "podium": false,
+    "award": false,
     "description": "Precedent radar for stalled JSM approvals.",
     "source": "https://github.com/kuyacarlo/dealblocker"
   },
@@ -104,6 +118,7 @@
     "project": "Photo Backstory",
     "event": "UGREEN Hackathon 2026 (AI NAS)",
     "podium": false,
+    "award": false,
     "description": "Pairs scanned photos with handwritten backs and files approved metadata on-device.",
     "source": "https://forge.kuyacarlo.dev/kuyacarlo/photo-backstory"
   }

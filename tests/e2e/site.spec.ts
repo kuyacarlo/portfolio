@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import hackathons from '../../src/data/hackathons.json' with { type: 'json' };
 import { navRoutes, routes } from './routes';
 
 const isPhone = (name: string) => name === 'phone';
@@ -88,10 +89,87 @@ test.describe('phone only', () => {
     await expect(cards).toHaveCount(initial);
 
     const results = page.locator('.phone-result-card:visible');
-    await expect(results).toHaveCount(2);
+    const highlightedCount = hackathons.filter((h) => h.podium || h.award).length;
+    await expect(results).toHaveCount(highlightedCount);
     await page.locator('[data-expand-competitions]').click();
-    expect(await results.count()).toBeGreaterThan(2);
+    expect(await results.count()).toBeGreaterThan(highlightedCount);
   });
+});
+
+test('homepage desktop selected work leads with the five featured projects in ink', async ({ page }, info) => {
+  test.skip(isPhone(info.project.name), 'desktop layout');
+  await page.goto('/');
+  const names = page.locator('.work-table .work-row:not(.work-head) .c-name');
+  await expect(names).toHaveText([
+    'BetterBulakan',
+    'Ruta: LTFRB Route Explorer',
+    'Kurso: CHED CMO Browser',
+    'v4l2loopback-fedora',
+    'BulSU Tools',
+  ]);
+  const bodyColor = await page.evaluate(() => getComputedStyle(document.body).color);
+  const colors = await page
+    .locator('.work-table .project-primary-link')
+    .evaluateAll((els) => els.map((el) => getComputedStyle(el).color));
+  expect(colors.length).toBe(5);
+  for (const color of colors) {
+    expect(color).toBe(bodyColor);
+    expect(color).not.toBe('rgb(0, 0, 238)');
+  }
+});
+
+test('/projects drops hackathon submissions and lists the new projects with links', async ({ page }) => {
+  await page.goto('/projects');
+  const main = page.locator('main');
+  for (const name of ['ComplyAIgent', 'WorkSight', 'Kasigla']) {
+    await expect(main).not.toContainText(name);
+  }
+  for (const name of ['Ruta: LTFRB Route Explorer', 'Kurso: CHED CMO Browser', 'BulSU Tools']) {
+    await expect(main).toContainText(name);
+  }
+  for (const href of [
+    'https://ruta.kuyacarlo.dev',
+    'https://kurso.kuyacarlo.dev',
+    'https://bulsu.tools',
+    'https://github.com/bulsutools/website',
+  ]) {
+    await expect(main.locator(`a[href="${href}"]`)).toHaveCount(1);
+  }
+});
+
+test('/hackathons leads with podiums and awards on black and carries the new links', async ({ page }) => {
+  await page.goto('/hackathons');
+  const rows = page.locator('.results .result');
+  await expect(rows.nth(0)).toContainText('WorkSight');
+  await expect(rows.nth(1)).toContainText('BetterTranspo');
+  await expect(rows.nth(2)).toContainText('Meowtch');
+  const tokens = await page.evaluate(() => {
+    const solid = document.createElement('span');
+    const solidText = document.createElement('span');
+    solid.style.color = 'var(--solid)';
+    solidText.style.color = 'var(--solid-text)';
+    document.body.append(solid, solidText);
+    const out = {
+      solid: getComputedStyle(solid).color,
+      solidText: getComputedStyle(solidText).color,
+    };
+    solid.remove();
+    solidText.remove();
+    return out;
+  });
+  for (const index of [0, 1, 2]) {
+    const row = rows.nth(index);
+    await expect(row).toHaveClass(/highlighted/);
+    const style = await row.evaluate((el) => {
+      const computed = getComputedStyle(el);
+      return { background: computed.backgroundColor, color: computed.color };
+    });
+    expect(style.background).toBe(tokens.solid);
+    expect(style.color).toBe(tokens.solidText);
+  }
+  const caseClosed = page.locator('.result', { hasText: 'Case Closed' });
+  await expect(caseClosed.locator('a.r-project')).toHaveAttribute('href', 'https://github.com/kuyacarlo/case-closed');
+  await expect(page.locator('.result', { hasText: 'Kasigla' })).toContainText('AWS Build Over Nights, Health & Well-being track');
 });
 
 test('notes filter mirrors the layer in the URL and shows the empty state', async ({ page }) => {
