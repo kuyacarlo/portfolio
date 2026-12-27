@@ -1,15 +1,28 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import printResume from '../data/resume-print.json';
+import talksData from '../data/talks.json';
+import { displayHost, site } from '../lib/site';
 
-// Entries are "Talk title - Organization"; split on the first separator only.
-const talks = printResume.speaking.map((entry) => {
-  const [title, ...rest] = entry.split(' - ');
-  return { title, org: rest.join(' - ') };
-});
+type Talk = {
+  title: string;
+  org?: string;
+  summary?: string;
+  links: Record<string, string>;
+};
 
-// Cal.com embed URL from environment
-const bookingUrl = import.meta.env.PUBLIC_BOOKING_URL ?? 'https://cal.com/kuyacarlo';
+type TalkItem = {
+  title: string;
+  org?: string;
+  summary?: string;
+  links: { label: string; href: string }[];
+};
+
+const talks = (talksData as { talks: Talk[] }).talks.map((talk): TalkItem => ({
+  title: talk.title,
+  org: talk.org,
+  summary: talk.summary,
+  links: Object.entries(talk.links ?? {}).map(([label, href]) => ({ label, href })),
+}));
 ---
 
 <Layout active="speak" title="Talks — John Carlo Santos" description="Talks and speaking engagements by John Carlo Santos.">
@@ -22,32 +35,110 @@ const bookingUrl = import.meta.env.PUBLIC_BOOKING_URL ?? 'https://cal.com/kuyaca
       <ul class="talks">
         {talks.map((talk) => (
           <li class="talk">
-            <span class="talk-title">{talk.title}</span>
-            {talk.org && <span class="talk-org">{talk.org}</span>}
+            <div class="talk-main">
+              <span class="talk-title">{talk.title}</span>
+              {talk.summary && <p class="talk-summary">{talk.summary}</p>}
+            </div>
+            {(talk.org || talk.links.length > 0) && (
+              <div class="talk-meta">
+                {talk.org && <span class="talk-org">{talk.org}</span>}
+                {talk.links.length > 0 && (
+                  <div class="talk-links">
+                    {talk.links.map((link) => (
+                      <a
+                        href={link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${link.label} for ${talk.title}`}
+                      >
+                        {link.label}
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
           </li>
         ))}
       </ul>
     </section>
 
     <section class="region book-embed" aria-labelledby="book-when">
-      <div class="book-step-row">
-        <h2 id="book-when" class="book-step">Let's talk</h2>
-        <a href={bookingUrl} target="_blank" rel="noopener noreferrer">open {bookingUrl}</a>
+      <div class="region-head">
+        <h2 id="book-when">Let’s talk</h2>
+        <a href={site.bookingUrl} target="_blank" rel="noopener noreferrer">open {displayHost(site.bookingUrl)}</a>
       </div>
-      <iframe src={bookingUrl} title="Book a talk with John Carlo Santos" loading="lazy"></iframe>
+      <iframe src={site.bookingUrl} title="Book a talk with John Carlo Santos" loading="lazy"></iframe>
     </section>
   </main>
+  <Fragment slot="footer"> · rather email? <a href={`mailto:${site.email}`}>{site.email}</a></Fragment>
 </Layout>
 
 <style>
   .speak-hero { padding: var(--space-5) var(--gutter); }
   .speak-hero h1 { margin: 0; font: var(--type-page-title); letter-spacing: var(--track-tight); }
   .talks { margin: 0; padding: 0; list-style: none; }
-  .talk { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-3); padding: var(--space-3) var(--gutter); border-bottom: var(--rule); }
+  .talk {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: var(--space-2) var(--space-3);
+    padding: var(--space-3) var(--gutter);
+    border-bottom: var(--rule);
+  }
   .talk:last-child { border-bottom: 0; }
-  .talk-title { flex: 1 1 18rem; min-width: 0; font: var(--type-card); letter-spacing: var(--track-tight); }
-  .talk-org { flex: 0 1 auto; min-width: 0; font: var(--type-label); color: var(--muted); text-transform: uppercase; }
-  .book-embed { flex: 2 1 560px; min-width: 0; display: flex; flex-direction: column; border-left: var(--rule); }
-  .book-embed h2 { margin: 0; font: var(--type-lead); }
-  .book-embed iframe { display: block; flex: 1 0 auto; width: 100%; min-height: 720px; border: 0; background: var(--paper); }
+  .talk-main { flex: 1 1 20rem; min-width: 0; display: flex; flex-direction: column; gap: var(--space-1); }
+  .talk-title {
+    color: var(--ink);
+    font: var(--type-card);
+    letter-spacing: var(--track-tight);
+  }
+  .talk-summary {
+    max-width: 68ch;
+    margin: 0;
+    color: var(--muted);
+    font: 400 14px/1.45 var(--font-text);
+  }
+  .talk-meta {
+    flex: 0 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    text-align: right;
+    gap: var(--space-1);
+  }
+  .talk-org {
+    color: var(--muted);
+    font: var(--type-label);
+    text-transform: uppercase;
+  }
+  .talk-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--space-2);
+  }
+  .talk-links a {
+    font: 400 13px/1.4 var(--font-mono);
+  }
+  .book-embed {
+    display: flex;
+    flex-direction: column;
+  }
+  .book-embed iframe {
+    display: block;
+    flex: 1 0 auto;
+    width: 100%;
+    min-height: 720px;
+    border: 0;
+    background: var(--paper);
+  }
+
+  @media (max-width: 767px) {
+    .speak-hero { padding-block: var(--space-4); }
+    .talk-meta { flex-basis: 100%; align-items: flex-start; text-align: left; }
+    .talk-links { justify-content: flex-start; gap: var(--space-2); }
+    .book-embed iframe { min-height: 650px; }
+  }
 </style>
