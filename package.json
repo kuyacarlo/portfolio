@@ -9,6 +9,7 @@
   "scripts": {
     "dev": "node scripts/sync-cv.mjs && astro dev",
     "build": "node scripts/sync-cv.mjs && astro build",
+    "build:pdf": "node scripts/build-cv-pdf.mjs",
     "sync:cv": "node scripts/sync-cv.mjs",
     "preview": "astro preview",
     "astro": "astro",

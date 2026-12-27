@@ -48,6 +48,13 @@
   },
   {
     "result": "Participant",
+    "project": "Case Closed",
+    "event": "NASA Space Apps 2026",
+    "podium": false,
+    "description": "Climate trend-analysis platform across 1,647 Philippine municipalities."
+  },
+  {
+    "result": "Participant",
     "project": "KLIMA",
     "event": "PJDSC 2025",
     "podium": false,

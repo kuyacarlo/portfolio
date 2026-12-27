@@ -72,19 +72,24 @@ const resume = {
 };
 write('resume.json', resume);
 
+const byPrintOrder = (a, b) => (Number(a.print_order) || 999) - (Number(b.print_order) || 999);
+
 // resume-print.json — print stylesheet content
 const printResume = {
-  skills: entries('Skills').map((s) => ({ label: s.label, text: s.details })),
+  skills: [...entries('Skills')]
+    .sort(byPrintOrder)
+    .map((s) => ({ label: s.print_label ?? s.label, text: s.print_details ?? s.details })),
   experience: entries('Experience')
     .filter((e) => e.print !== 'false')
     .map((e) => ({
       org: e.company,
-      role: e.position,
-      dates: dateRange(e),
+      role: e.print_role ?? e.position,
+      dates: e.print_dates ?? dateRange(e),
       bullets: e.highlights ?? [],
     })),
   hackathons: entries('Hackathons & Competitions')
     .filter((h) => flag(h.print))
+    .sort(byPrintOrder)
     .map((h) => ({
       title: h.print_title ?? h.name,
       event: h.print_event ?? h.event,
@@ -93,6 +98,7 @@ const printResume = {
     })),
   projects: entries('Projects')
     .filter((p) => flag(p.print))
+    .sort(byPrintOrder)
     .map((p) => ({
       title: p.print_title ?? p.name,
       text: p.print_text ?? p.description ?? p.summary,
