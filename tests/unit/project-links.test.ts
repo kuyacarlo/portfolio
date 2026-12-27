@@ -19,4 +19,16 @@ describe('projectLinks', () => {
   it('returns no primary when a project has no links', () => {
     expect(projectLinks({})).toEqual({ primary: null, rest: [] });
   });
+
+  it('keeps extra named repo links in rest after source', () => {
+    expect(
+      projectLinks({
+        source: 'https://github.com/kuyacarlo/quadlet-compose',
+        generator: 'https://github.com/kuyacarlo/compose-systemd-generator',
+      }),
+    ).toEqual({
+      primary: { label: 'source', href: 'https://github.com/kuyacarlo/quadlet-compose', external: true },
+      rest: [{ label: 'generator', href: 'https://github.com/kuyacarlo/compose-systemd-generator', external: true }],
+    });
+  });
 });

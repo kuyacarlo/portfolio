@@ -300,7 +300,7 @@ cv:
         summary: Go CLI for switching Git identities, GPG keys and SSH remotes per repository.
         description: Go CLI for switching Git identities, GPG keys and SSH remotes.
         layers: "5"
-        links: '{"source":"https://github.com/kuyacarlo/git-profile"}'
+        links: '{"source":"https://github.com/kuyacarlo/git-profile","ssh-profiles":"https://github.com/kuyacarlo/ssh-profiles"}'
         featured: "false"
         print: "true"
         print_order: "1"
@@ -330,7 +330,7 @@ cv:
         summary: Manage Podman Compose stacks as systemd user services via a systemd generator.
         description: Systemd generator running Podman Compose stacks as user services.
         layers: "4"
-        links: '{}'
+        links: '{"source":"https://github.com/kuyacarlo/quadlet-compose","generator":"https://github.com/kuyacarlo/compose-systemd-generator"}'
         featured: "false"
         print: "true"
         print_order: "6"
