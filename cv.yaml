@@ -27,37 +27,57 @@ cv:
         layer: "5"
         details: Python, TypeScript/JavaScript, Go, Dart, SQL, React, Next.js, FastAPI, Flutter, LangGraph, MCP (FastMCP), agentic AI workflows, REST APIs, Pandas, NumPy, ETL pipelines, web scraping
         resume: Python, FastAPI, Go, TypeScript, React, Next.js
+        print_order: "1"
+        print_label: Languages
+        print_details: Python, TypeScript/JavaScript, Go, Dart, SQL, Bash/Shell
       - label: Server & DevOps
         layer: "4"
         details: Rootless Podman, Docker, PostgreSQL, GitHub Actions / Forgejo CI/CD, Linux hardening (Fedora/Debian), Ansible, pre-commit, Systemd, GPG signing, Grafana and Loki, secrets management, GCP (Cloud Run, Compute Engine), AWS (Lambda, S3), Supabase, Cloudflare Workers/Pages
         resume: Rootless Podman, PostgreSQL, GitHub Actions and Forgejo CI, Grafana and Loki, secrets management
+        print_order: "4"
+        print_label: Infrastructure and DevOps
+        print_details: Podman (Rootless/Quadlets), Docker, GitHub Actions / Forgejo CI/CD, Linux Hardening (Fedora/Debian), Ansible, pre-commit, Systemd, GPG Signing
       - label: Network
         layer: "3"
         details: Netbird mesh, Cloudflare Tunnel, reverse proxies, pfSense, Nginx, LoRaWAN
         resume: Netbird mesh, Cloudflare Tunnel, reverse proxies, pfSense
+        print_order: "5"
+        print_label: Cloud Architecture
+        print_details: Google Cloud Platform (Cloud Run, Compute Engine), AWS (Lambda, S3), Supabase, Cloudflare Workers/Pages, Grafana, Prometheus, Loki, Tempo, uptime-kuma, OpenBAO
       - label: Firmware & Embedded
         layer: "2"
         details: C/C++, ESP32, Arduino, LoRa (SX1278), Linux kernel module packaging, DKMS
         resume: C/C++, ESP32, Arduino, LoRa (SX1278), Linux kernel module packaging
+        print_order: "2"
+        print_label: Backend and AI
+        print_details: FastAPI, LangGraph, Model Context Protocol (MCP / FastMCP), Agentic AI Workflows, REST APIs
       - label: Silicon & Hardware
         layer: "1"
         details: Digital logic, perfboard builds, Raspberry Pi
         resume: Digital logic, perfboard builds, Raspberry Pi
+        print_order: "3"
+        print_label: Data Engineering
+        print_details: PostgreSQL, Pandas, NumPy, ETL Pipelines (Bronze-Silver-Gold), Web Scraping (BeautifulSoup4)
       - label: People & Leadership
         layer: "6"
         details: Org governance, community building, mentorship, public speaking, technical writing
         resume: Org leadership, governance writing, running student chapters
+        print_order: "6"
+        print_label: Frontend and Mobile
+        print_details: React, Next.js (App Router), TailwindCSS, Flutter, Material Design
     Experience:
       - company: Millia Labs Pte. Ltd.
         position: Junior Developer (Independent Contractor)
         start_date: "2026-07"
         end_date: "2026-09"
         highlights:
-          - Developed backend services and integrations, and resolved production issues.
-          - Established separate development and production environments with supporting database migrations and CI/CD workflows.
-          - Migrated CI runners to cloud infrastructure and deployed centralized monitoring across application and infrastructure services.
+          - Developed backend services and integrations, and resolved 200 production issues spanning performance and security.
+          - Split development and production environments with supporting database migrations and CI/CD workflows.
+          - Migrated CI runners to cloud infrastructure with 27% cost savings and deployed centralized monitoring across application and infrastructure services, leading to 30% less lead times.
       - company: Seekers Guild
         position: Chief Technology Officer
+        print_role: Chief Technology Officer (CTO)
+        print_dates: May 2025 - May 2026
         start_date: "2025-05"
         end_date: present
         highlights:
@@ -90,6 +110,7 @@ cv:
         stack: Next.js, Python, Agentic AI, Data Analytics
         description: Multi-agent workplace analytics predicting burnout and balancing workloads.
         print: "true"
+        print_order: "3"
         print_title: BPI DataWave 2025 - WorkSight (Top 3 Finalist)
         print_event: BPI DATAwave - 2025
         print_bullets: |
@@ -111,6 +132,7 @@ cv:
         stack: Go, LangGraph, FastAPI, Next.js, Docker, Gitleaks
         description: Regulatory text compiled into fail-closed DevSecOps hooks.
         print: "true"
+        print_order: "2"
         print_title: AMD Developer Hackathon 2026 - ComplyAIgent
         print_event: AMD / Devpost - 2026
         print_bullets: |
@@ -133,6 +155,7 @@ cv:
         stack: Astro, React, Hono, SQLite, Protocol Buffers, Docker
         description: Offline blood-pressure tracking and device-to-device handoffs.
         print: "true"
+        print_order: "1"
         print_title: Kasigla (PhasmaFrame) - Community Health Telemetry
         print_event: Build Over Nights with AWS Kiro - 2026
         print_bullets: |
@@ -147,10 +170,26 @@ cv:
         stack: Python, FastMCP, LangGraph, Notion API
         description: MCP co-pilot turns verified curricula into Notion workspaces.
         print: "true"
+        print_order: "4"
         print_title: Major League Hacking, Notion MCP Challenge - SAGE
         print_event: MLH Hackathon - 2026
         print_bullets: |
           Built an autonomous academic co-pilot using Model Context Protocol (MCP) to ingest CHED-verified university curricula and scaffold tailored semester workspaces in Notion.
+      - name: Case Closed
+        location: NASA Space Apps 2026 — Participant
+        summary: Built a climate trend-analysis platform for the Philippines across 1,647 municipalities with interactive maps and autocorrelation-corrected Mann-Kendall trend detection.
+        event: NASA Space Apps 2026
+        result: Participant
+        podium: "false"
+        stack: Python, FastAPI, React, TypeScript, Leaflet, NASA APIs, Google Earth Engine, Vercel
+        description: Climate trend-analysis platform across 1,647 Philippine municipalities.
+        print: "true"
+        print_order: "5"
+        print_title: NASA Space Apps 2026 - Case Closed (Earth System Trend Detective)
+        print_event: NASA Space Apps - 2026
+        print_bullets: |
+          Built a climate trend-analysis platform for the Philippines — 15 NASA variables across 1,647 municipalities with interactive maps and student-friendly verdicts.
+          Implemented honest trend detection via autocorrelation-corrected Mann-Kendall tests, Sen's slope, and jump-change analysis over offline NASA data pipelines.
       - name: KLIMA
         location: UP Data Science Society & Eskwelabs, PJDSC 2025 — Participant
         summary: Designed a Bronze→Silver→Gold ETL pipeline transforming raw environmental data into localized LGU disaster risk alerts; engineered API interconnectivity and containerized ML inference microservices, piloted in Calumpit, Bulacan.
@@ -229,6 +268,7 @@ cv:
         links: '{"source":"https://github.com/kuyacarlo/git-profile"}'
         featured: "false"
         print: "true"
+        print_order: "1"
         print_title: Git Profile and SSH Profile (git-profile / ssh-profile) [Go]
         print_text: CLI suite for seamlessly switching multiple Git identities, GPG signing keys, and scoped SSH URLs per repository.
       - name: WorkSight
@@ -250,6 +290,7 @@ cv:
         links: '{"source":"https://github.com/kuyacarlo/betterbulakan"}'
         featured: "true"
         print: "true"
+        print_order: "3"
         print_title: BetterBulakan [Civic Tech]
         print_text: Public utility portal and information transparency hub for the Municipality of Bulakan, Bulacan (betterbulakan.org).
       - name: room-tba
@@ -259,7 +300,8 @@ cv:
         links: '{"source":"https://github.com/kuyacarlo/room-tba"}'
         featured: "false"
         print: "true"
-        print_title: room-tba [Svelte / Web]
+        print_order: "2"
+        print_title: Room TBA BulSU [Svelte / Web]
         print_text: Automated campus schedule and room vacancy finder for BulSU students under the BulSUTools initiative.
       - name: freestack
         summary: Curated catalog of free developer tools, student unlocks, and startup tiers with commercial terms.
@@ -268,7 +310,8 @@ cv:
         links: '{"source":"https://github.com/kuyacarlo/awesome-freestack","live":"https://freestack.kuyacarlo.dev"}'
         featured: "false"
         print: "true"
-        print_title: freestack (awesome-freestack) [Markdown]
+        print_order: "4"
+        print_title: freestack [Astro]
         print_text: Curated open-source catalog of free developer tools, student unlocks, and startup tiers with commercial terms and limit notes.
       - name: v4l2loopback-fedora
         summary: Fedora packaging script and DKMS automation for Video4Linux loopback virtual camera devices.
@@ -277,15 +320,26 @@ cv:
         links: '{"source":"https://github.com/kuyacarlo/v4l2loopback-fedora"}'
         featured: "true"
         print: "true"
+        print_order: "5"
         print_title: v4l2loopback-fedora [DKMS, Shell]
         print_text: Packaging script and DKMS module automation for Video4Linux loopback virtual camera devices on Fedora Linux.
+      - name: quadlet-compose + generator
+        summary: Manage Podman Compose stacks as systemd user services via a systemd generator.
+        description: Systemd generator running Podman Compose stacks as user services.
+        layers: "4"
+        links: '{}'
+        featured: "false"
+        print: "true"
+        print_order: "6"
+        print_title: quadlet-compose + generator [Go]
+        print_text: "Manage Podman Compose stacks as systemd user services — a systemd generator discovers compose YAMLs and emits service units so `systemctl --user` runs your whole stack."
       - name: Nutrition API (meal-server)
         summary: Built an API for serving nutritional facts from various sources onto downstream devices.
         description: FastAPI service over a nutrition dataset.
         layers: "4"
         links: '{"source":"https://github.com/kuyacarlo/nutrition-api"}'
         featured: "false"
-        print: "true"
+        print: "false"
         print_title: Nutrition API (meal-server) [FastAPI, Docker]
         print_text: High-throughput REST API serving structured nutritional datasets with containerized SQLite.
       - name: pub-routes
@@ -299,22 +353,22 @@ cv:
       - name: Azure Data Fundamentals & Azure AI Services Workshops
         date: "2025-05"
         location: by Pio Balistoy & Ziggy Zulueta
-      - name: Cisco NetAcad — Intro to Cybersecurity
-        date: "2025"
+      - name: Cisco NetAcad — Intro to Cybersecurity (2025) Introduction to IoT (2026)
       - name: Mastercard Cybersecurity Job Simulation (Forage)
         date: "2025-04"
       - name: Google Developer Program — BigLake Quick Start Lab, Cloud Engineer Learning Path (CloudSkillsBoost)
     Speaking Engagements:
+      - name: QC for Devs and Data Professionals
+        org: Data Engineering Pilipinas & Data Engineering Bulacan
       - name: Git & GitHub Fundamentals
         org: Computer Science Society BulSU
         summary: Delivered a hands-on session covering version control fundamentals, branching workflows, and collaborative Git practices for student developers.
       - name: Web Development Basics (HTML & CSS)
         org: Seekers Guild
         summary: Taught foundational front-end concepts, guiding participants through building and structuring their first static web pages.
-      - name: Quality Checks for Devs and Data Pros
-        org: Data Engineering Pilipinas
     Leadership & Involvement:
       - name: Google Cloud Innovator & Community Member | NVIDIA Developer Community Member
+        print: "false"
       - name: Seekers Guild — CTO (2025–Present)
         print: "false"
       - name: Computer Science Society BulSU — Cybersecurity Associate (2026–Present), External Officer (2025)

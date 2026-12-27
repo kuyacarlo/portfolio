@@ -109,6 +109,15 @@
       "featured": true
     },
     {
+      "name": "quadlet-compose + generator",
+      "description": "Systemd generator running Podman Compose stacks as user services.",
+      "layers": [
+        4
+      ],
+      "links": {},
+      "featured": false
+    },
+    {
       "name": "Nutrition API (meal-server)",
       "description": "FastAPI service over a nutrition dataset.",
       "layers": [

@@ -61,11 +61,16 @@ test('resume: print view matches CV structure and omits private contact details'
   await expect(header).toContainText('santos.karlo@outlook.com');
   await expect(header).toContainText('linkedin.com/in/kuyacarlo');
   await expect(header).toContainText('github.com/kuyacarlo');
+  await expect(header).toContainText('kuyacarlo.dev');
   await expect(header).not.toContainText('09938650372');
   await expect(header).not.toContainText('San Francisco');
 
   await expect(printView).toContainText('Millia Labs Pte. Ltd.');
-  await expect(printView).toContainText('Quality Checks for Devs and Data Pros');
+  await expect(printView).toContainText('200 production issues');
+  await expect(printView).toContainText('NASA Space Apps 2026');
+  await expect(printView).toContainText('quadlet-compose + generator');
+  await expect(printView).toContainText('QC for Devs and Data Professionals');
+  await expect(printView).toContainText('Introduction to IoT');
   await expect(printView).toContainText('Expected 2028');
 });
 
