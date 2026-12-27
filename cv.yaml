@@ -363,12 +363,19 @@ cv:
     Speaking Engagements:
       - name: QC for Devs and Data Professionals
         org: Data Engineering Pilipinas & Data Engineering Bulacan
+        summary: GitHub Actions quality checks for developers and data professionals.
+        links: '{"notes":"/notes/pre-push-safety","post 1":"https://www.facebook.com/share/p/1CSXKPkPH1/","post 2":"https://www.facebook.com/share/p/1FjSLSEHXb/"}'
       - name: Git & GitHub Fundamentals
         org: Computer Science Society BulSU
         summary: Delivered a hands-on session covering version control fundamentals, branching workflows, and collaborative Git practices for student developers.
       - name: Web Development Basics (HTML & CSS)
         org: Seekers Guild
         summary: Taught foundational front-end concepts, guiding participants through building and structuring their first static web pages.
+        links: '{"post":"https://www.facebook.com/share/p/1EJGSuw22s/"}'
+      - name: Introducing maimai
+        summary: Introduced maimai at a community event on having fun.
+        links: '{"post":"https://www.facebook.com/share/1AHyyud1fw/"}'
+        print: "false"
     Leadership & Involvement:
       - name: Google Cloud Innovator & Community Member | NVIDIA Developer Community Member
         print: "false"

@@ -93,3 +93,39 @@ test('404: the missing-step mark is a labelled image', async ({ page }) => {
   await expect(page.getByRole('img', { name: /fourth step missing/ })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Home', exact: true })).toBeVisible();
 });
+
+test('speak: renders the 4 talks, all 4 Facebook links, and the booking embed', async ({ page }) => {
+  await page.goto('/speak');
+
+  // 4 talks rendered
+  await expect(page.locator('.talk')).toHaveCount(4);
+
+  // Internal companion note link stays in-tab
+  const noteLink = page.locator('.talk-links a[href="/notes/pre-push-safety"]');
+  await expect(noteLink).toHaveCount(1);
+  await expect(noteLink).not.toHaveAttribute('target', '_blank');
+
+  // All 4 Facebook links present
+  for (const id of ['1CSXKPkPH1', '1FjSLSEHXb', '1EJGSuw22s', '1AHyyud1fw']) {
+    await expect(page.locator(`.talk-links a[href*="${id}"]`)).toHaveCount(1);
+  }
+
+  const regionHead = page.locator('.book-embed .region-head');
+  await expect(regionHead).toContainText('Let’s talk');
+  await expect(regionHead.locator('a')).toHaveAttribute('href', /cal.com\/kuyacarlo/);
+  await expect(regionHead.locator('a')).toHaveText('open cal.com/kuyacarlo');
+
+  // Non-zero horizontal padding and a 2px bottom rule on the region head
+  const paddingLeft = await regionHead.evaluate((el) => getComputedStyle(el).paddingLeft);
+  const paddingRight = await regionHead.evaluate((el) => getComputedStyle(el).paddingRight);
+  expect(parseInt(paddingLeft, 10)).toBeGreaterThan(0);
+  expect(parseInt(paddingRight, 10)).toBeGreaterThan(0);
+  expect(await regionHead.evaluate((el) => getComputedStyle(el).borderBottomWidth)).toBe('2px');
+
+  // No left border on .book-embed (only the region-head carries the bottom rule)
+  const bookEmbed = page.locator('.book-embed');
+  expect(await bookEmbed.evaluate((el) => getComputedStyle(el).borderLeftWidth)).toBe('0px');
+
+  // Exactly one Cal.com iframe
+  await expect(page.locator('iframe[src*="cal.com"]')).toHaveCount(1);
+});

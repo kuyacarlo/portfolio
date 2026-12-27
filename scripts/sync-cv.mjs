@@ -103,7 +103,9 @@ const printResume = {
       title: p.print_title ?? p.name,
       text: p.print_text ?? p.description ?? p.summary,
     })),
-  speaking: entries('Speaking Engagements').map((s) => (s.org ? `${s.name} - ${s.org}` : s.name)),
+  speaking: entries('Speaking Engagements')
+    .filter((s) => s.print !== 'false')
+    .map((s) => (s.org ? `${s.name} - ${s.org}` : s.name)),
   leadership: entries('Leadership & Involvement')
     .filter((l) => l.print !== 'false')
     .map((l) => dash(l.name)),
@@ -166,4 +168,16 @@ write('certs.json', {
   certs,
 });
 
-console.log('sync-cv: wrote resume.json, resume-print.json, hackathons.json, projects.json, certs.json');
+// talks.json — /speak page content
+const talks = {
+  _note: NOTE,
+  talks: entries('Speaking Engagements').map((s) => {
+    const item = { title: s.name, links: links(s.links) };
+    if (s.org) item.org = s.org;
+    if (s.summary) item.summary = s.summary;
+    return item;
+  }),
+};
+write('talks.json', talks);
+
+console.log('sync-cv: wrote resume.json, resume-print.json, hackathons.json, projects.json, certs.json, talks.json');
