@@ -3,7 +3,7 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import Layout from '../layouts/Layout.astro';
 import ResumeEntry from '../components/ResumeEntry.astro';
-import { site } from '../lib/site';
+import { displayHost, site } from '../lib/site';
 import { layerName } from '../lib/layers';
 import resume from '../data/resume.json';
 import hackathons from '../data/hackathons.json';
@@ -19,6 +19,25 @@ const skills = Object.entries(resume.skills)
   .map(([layer, items]) => ({ n: Number(layer), items }))
   .sort((a, b) => b.n - a.n);
 const slug = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+const printLocation = 'Bulacan, Philippines';
+const emDash = (s: string) => s.replace(/ - /g, ' — ');
+const enDash = (s: string) => s.replace(/ - /g, ' – ');
+const splitProject = (title: string) => {
+  const match = title.match(/^(.*?)\s+\[([^\]]+)\]$/);
+  return match ? { name: match[1], stack: match[2] } : { name: title, stack: '' };
+};
+const splitLeadership = (entry: string) => {
+  const idx = entry.indexOf(' - ');
+  return idx === -1
+    ? { lead: entry, rest: '' }
+    : { lead: entry.slice(0, idx), rest: entry.slice(idx + 3) };
+};
+const splitCert = (entry: string) => {
+  const formatted = emDash(entry);
+  const match = formatted.match(/^(.*?)(\s*\([^()]+\))$/);
+  return match ? { lead: match[1], note: match[2].trim() } : { lead: formatted, note: '' };
+};
 ---
 
 <Layout
@@ -87,80 +106,75 @@ const slug = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, '-').
     <div class="resume-print">
       <header class="print-header">
         <p class="print-name">{resume.name}</p>
-        <p>{resume.positioning}</p>
-        <nav aria-label="Contact links">
-          <a href={`mailto:${site.email}`}>{site.email}</a>
-          <a href={site.linkedinUrl}>{site.linkedinUrl.replace(/^https?:\/\//, '')}</a>
-          <a href={site.githubUrl}>{site.githubUrl.replace(/^https?:\/\//, '')}</a>
-        </nav>
+        <p class="print-contact">{printLocation} • <a class="print-contact-plain" href={`mailto:${site.email}`}>{site.email}</a></p>
+        <p class="print-contact">LinkedIn: <a class="print-contact-link" href={site.linkedinUrl}>{displayHost(site.linkedinUrl)}</a> | GitHub: <a class="print-contact-link" href={site.githubUrl}>{displayHost(site.githubUrl)}</a></p>
       </header>
 
-      <section class="print-section">
+      <section class="print-section print-section-first">
         <h2>Skills</h2>
         <div class="print-skills">
-          {printResume.skills.map((skill) => <p><strong>{skill.label}:</strong> {skill.text}</p>)}
+          {printResume.skills.map((skill) => <p class="print-line"><strong>{skill.label}:</strong> {skill.text}</p>)}
         </div>
       </section>
 
       <section class="print-section">
         <h2>Experience</h2>
-        <div class="print-experience">
-          {printResume.experience.map((entry) => (
-            <article class="print-entry">
-              <header><strong>{entry.org}</strong><span>{entry.dates}</span><em>{entry.role}</em></header>
-              {entry.bullets.length > 0 && <ul>{entry.bullets.map((bullet) => <li>{bullet}</li>)}</ul>}
-            </article>
-          ))}
-        </div>
+        {printResume.experience.map((entry) => (
+          <article class="print-entry">
+            <div class="print-row"><strong>{entry.org} — {entry.role}</strong><strong class="print-right">{enDash(entry.dates)}</strong></div>
+            {entry.bullets.map((bullet) => <p class="print-line">{bullet}</p>)}
+          </article>
+        ))}
       </section>
 
       <section class="print-section">
         <h2>Hackathons</h2>
-        <ul class="print-list">
-          {printResume.hackathons.map((item) => (
-            <li>
-              <strong>{item.title}</strong> <span>({item.event})</span>
-              <p><em>Tech Stack:</em> {item.stack}</p>
-              <ul>{item.bullets.map((bullet) => <li>{bullet}</li>)}</ul>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section class="print-section">
-        <h2>Selected Projects</h2>
-        <ul class="print-list">
-          {printResume.projects.slice(0, 2).map((project) => <li><strong>{project.title}</strong> - {project.text}</li>)}
-        </ul>
+        {printResume.hackathons.map((item) => (
+          <article class="print-hack">
+            <div class="print-row"><strong>{emDash(item.title)}</strong><span class="print-right">{emDash(item.event)}</span></div>
+            <p class="print-stack">Tech Stack: {item.stack}</p>
+            {item.bullets.map((bullet) => <p class="print-line">{bullet}</p>)}
+          </article>
+        ))}
       </section>
 
       <div class="print-page-two">
-        <section class="print-section">
-          <h2>Selected Projects (continued)</h2>
-          <ul class="print-list">
-            {printResume.projects.slice(2).map((project) => <li><strong>{project.title}</strong> - {project.text}</li>)}
-          </ul>
+        <section class="print-section print-section-first">
+          <h2>Open-Source Projects</h2>
+          {printResume.projects.map((project) => {
+            const { name, stack } = splitProject(project.title);
+            return (
+              <p class="print-line"><strong>{name}</strong>{stack && <> <em>[{stack}]</em></>}: {project.text}</p>
+            );
+          })}
         </section>
 
-      <section class="print-section">
-        <h2>Speaking Engagements</h2>
-        <ul class="print-list">{printResume.speaking.map((item) => <li>{item}</li>)}</ul>
-      </section>
+        <section class="print-section">
+          <h2>Speaking Engagements</h2>
+          {printResume.speaking.map((item) => <p class="print-line"><strong>{emDash(item)}</strong></p>)}
+        </section>
 
-      <section class="print-section">
-        <h2>Leadership and Involvement</h2>
-        <ul class="print-list">{printResume.leadership.map((item) => <li>{item}</li>)}</ul>
-      </section>
+        <section class="print-section">
+          <h2>Leadership &amp; Involvement</h2>
+          {printResume.leadership.map((item) => {
+            const { lead, rest } = splitLeadership(item);
+            return <p class="print-line"><strong>{lead}</strong>{rest && <> — <em>{rest}</em></>}</p>;
+          })}
+        </section>
 
-      <section class="print-section print-education">
-        <h2>Education</h2>
-        <p><strong>{printResume.education.school}</strong>, {printResume.education.location} - {printResume.education.degree}, {printResume.education.year}</p>
-      </section>
+        <section class="print-section">
+          <h2>Certifications &amp; Trainings</h2>
+          {printResume.certifications.map((item) => {
+            const { lead, note } = splitCert(item);
+            return <p class="print-line"><strong>{lead}</strong>{note && <> <em>{note}</em></>}</p>;
+          })}
+        </section>
 
-      <section class="print-section">
-        <h2>Certifications and Trainings</h2>
-        <ul class="print-list">{printResume.certifications.map((item) => <li>{item}</li>)}</ul>
-      </section>
+        <section class="print-section print-education">
+          <h2>Education</h2>
+          <div class="print-row"><span>{printResume.education.school}</span><span class="print-right">{printResume.education.location}</span></div>
+          <div class="print-row"><span>{printResume.education.degree}</span><span class="print-right">{printResume.education.year}</span></div>
+        </section>
       </div>
     </div>
   </main>
@@ -225,35 +239,34 @@ const slug = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, '-').
   }
 
   @media print {
-    @page { size: A4 portrait; margin: 0.4in 0.45in; }
-    :global(html), :global(body) { background: #fff !important; color: #000 !important; font: 9pt/1.16 "Times New Roman", Georgia, serif !important; }
+    @page { size: A4 portrait; margin: 0.45in 0.5in; background: #fff !important; }
+    :global(:root), :global(:root[data-theme="dark"]) { color-scheme: light; --paper: #fff; --ink: #000; }
+    :global(html), :global(body) { background: #fff !important; color: #000 !important; margin: 0; padding: 0; font: 9.75pt/1.22 "Times New Roman", "Liberation Serif", "Nimbus Roman", Georgia, serif !important; }
     :global(.frame) { display: block; min-height: 0; max-width: none; border: 0; }
     :global(.site-header), :global(.site-footer), :global(.skip-link) { display: none !important; }
     #main { max-width: none; border: 0; color: #000; }
     #main > :not(.resume-print) { display: none !important; }
-    .resume-print { display: block; color: #000; font: 10pt/1.18 "Times New Roman", Georgia, serif; }
+    .resume-print { display: block; color: #000 !important; background: #fff !important; font: 9.75pt/1.22 "Times New Roman", "Liberation Serif", "Nimbus Roman", Georgia, serif; }
     .resume-print * { box-sizing: border-box; }
-    .print-header { margin: 0 0 5pt; padding: 0 0 5pt; border-bottom: 0.75pt solid #000; text-align: center; }
-    .print-header .print-name { margin: 0 0 2pt; font: bold 17pt/1.05 "Times New Roman", Georgia, serif; text-transform: uppercase; }
-    .print-header p { margin: 0 0 3pt; font: 9.5pt/1.15 "Times New Roman", Georgia, serif; }
-    .print-header nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 0 9pt; font: 9pt/1.1 "Times New Roman", Georgia, serif; }
-    .print-header a { color: #000; text-decoration: none; }
-    .print-section { margin: 0 0 7pt; break-inside: auto; }
-    .print-page-two { break-before: page; }
-    .print-section h2 { margin: 0 0 2pt; padding: 0 0 1pt; border-bottom: 0.5pt solid #000; font: bold 10.5pt/1.15 "Times New Roman", Georgia, serif; text-align: center; text-transform: uppercase; }
-    .print-skills p { margin: 0 0 1pt; }
-    .print-entry { display: block; margin: 0 0 3pt; break-inside: avoid; }
-    .print-entry header { display: block; }
-    .print-entry header strong { font-weight: bold; }
-    .print-entry header span { margin-left: 6pt; color: #333; font-size: 8.5pt; }
-    .print-entry header em { display: block; font-style: italic; }
-    .print-entry ul { margin: 0; padding-left: 11pt; }
-    .print-entry li { margin: 0 0 1pt; }
-    .print-list { margin: 0; padding-left: 12pt; }
-    .print-list li { margin: 0 0 1.5pt; break-inside: avoid; }
-    .print-list span { color: #333; }
-    .print-list p { margin: 0 0 1pt; }
-    .print-education p { margin: 0; }
+    .print-header { margin: 0 0 9pt; text-align: center; }
+    .print-name { margin: 0 0 3.5pt; padding: 0 0 3pt; border-bottom: 1.25pt solid #000; font: bold 21pt/1.08 "Times New Roman", "Liberation Serif", "Nimbus Roman", Georgia, serif; text-align: center; }
+    .print-contact { margin: 0 0 1.5pt; font: 9.5pt/1.22 "Times New Roman", "Liberation Serif", "Nimbus Roman", Georgia, serif; }
+    .print-contact-plain { color: #000 !important; text-decoration: none; }
+    .print-contact-link { color: #000 !important; text-decoration: underline; text-underline-offset: 1.5pt; }
+    .print-section { margin: 9pt 0 0; break-inside: auto; }
+    .print-section-first { margin-top: 0; }
+    .print-section h2 { margin: 0 0 2.5pt; padding: 0; border: 0; font: bold 10pt/1.2 "Times New Roman", "Liberation Serif", "Nimbus Roman", Georgia, serif; text-align: center; text-transform: none; }
+    .print-line { margin: 0 0 1pt; text-align: left; }
+    .print-entry { margin: 0 0 8pt; break-inside: avoid; }
+    .print-entry:last-child { margin-bottom: 0; }
+    .print-hack { margin: 0 0 7pt; break-inside: avoid; }
+    .print-hack:last-child { margin-bottom: 0; }
+    .print-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10pt; }
+    .print-right { white-space: nowrap; flex-shrink: 0; }
+    .print-stack { margin: 0 0 1pt; font-style: italic; }
+    .print-page-two { break-before: page; page-break-before: always; }
+    .print-page-two .print-section { margin-top: 12pt; }
+    .print-page-two .print-section-first { margin-top: 0; }
     a { color: #000 !important; }
   }
 </style>
