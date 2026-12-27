@@ -82,7 +82,8 @@
         5
       ],
       "links": {
-        "source": "https://github.com/kuyacarlo/git-profile"
+        "source": "https://github.com/kuyacarlo/git-profile",
+        "ssh-profiles": "https://github.com/kuyacarlo/ssh-profiles"
       },
       "featured": false
     },
@@ -116,7 +117,10 @@
       "layers": [
         4
       ],
-      "links": {},
+      "links": {
+        "source": "https://github.com/kuyacarlo/quadlet-compose",
+        "generator": "https://github.com/kuyacarlo/compose-systemd-generator"
+      },
       "featured": false
     },
     {

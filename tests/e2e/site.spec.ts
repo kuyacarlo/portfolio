@@ -132,8 +132,28 @@ test('/projects drops hackathon submissions and lists the new projects with link
     'https://kurso.kuyacarlo.dev',
     'https://bulsu.tools',
     'https://github.com/bulsutools/website',
+    'https://github.com/kuyacarlo/quadlet-compose',
+    'https://github.com/kuyacarlo/compose-systemd-generator',
+    'https://github.com/kuyacarlo/git-profile',
+    'https://github.com/kuyacarlo/ssh-profiles',
   ]) {
     await expect(main.locator(`a[href="${href}"]`)).toHaveCount(1);
+  }
+  const bodyColor = await page.evaluate(() => getComputedStyle(document.body).color);
+  const titleColors = await main
+    .locator('.project-title-link')
+    .evaluateAll((els) => els.map((el) => getComputedStyle(el).color));
+  expect(titleColors.length).toBeGreaterThan(0);
+  for (const color of titleColors) {
+    expect(color).toBe(bodyColor);
+    expect(color).not.toBe('rgb(0, 0, 238)');
+  }
+  const sideColors = await main
+    .locator('.project-links a')
+    .evaluateAll((els) => els.map((el) => getComputedStyle(el).color));
+  expect(sideColors.length).toBeGreaterThan(0);
+  for (const color of sideColors) {
+    expect(color).not.toBe(bodyColor);
   }
 });
 
@@ -171,6 +191,17 @@ test('/hackathons leads with podiums and awards on black and carries the new lin
   await expect(caseClosed.locator('a.r-project')).toHaveAttribute('href', 'https://caseclosed.kuyacarlo.dev/');
   await expect(caseClosed.locator('a.r-source')).toHaveAttribute('href', 'https://github.com/kuyacarlo/case-closed');
   await expect(page.locator('.result', { hasText: 'Kasigla' })).toContainText('AWS Build Over Nights, Health & Well-being track');
+  const bodyColor = await page.evaluate(() => getComputedStyle(document.body).color);
+  const nonHighlightedColors = await page
+    .locator('.result:not(.highlighted) a.r-project')
+    .evaluateAll((els) => els.map((el) => getComputedStyle(el).color));
+  expect(nonHighlightedColors.length).toBeGreaterThan(0);
+  for (const color of nonHighlightedColors) {
+    expect(color).toBe(bodyColor);
+    expect(color).not.toBe('rgb(0, 0, 238)');
+  }
+  const sourceColor = await caseClosed.locator('a.r-source').evaluate((el) => getComputedStyle(el).color);
+  expect(sourceColor).not.toBe(bodyColor);
 });
 
 test('notes filter mirrors the layer in the URL and shows the empty state', async ({ page }) => {
