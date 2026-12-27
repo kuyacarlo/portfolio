@@ -100,6 +100,11 @@ test('speak: renders the 4 talks, all 4 Facebook links, and the booking embed', 
   // 4 talks rendered
   await expect(page.locator('.talk')).toHaveCount(4);
 
+  // Internal companion note link stays in-tab
+  const noteLink = page.locator('.talk-links a[href="/notes/pre-push-safety"]');
+  await expect(noteLink).toHaveCount(1);
+  await expect(noteLink).not.toHaveAttribute('target', '_blank');
+
   // All 4 Facebook links present
   for (const id of ['1CSXKPkPH1', '1FjSLSEHXb', '1EJGSuw22s', '1AHyyud1fw']) {
     await expect(page.locator(`.talk-links a[href*="${id}"]`)).toHaveCount(1);

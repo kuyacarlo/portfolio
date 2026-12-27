@@ -14,14 +14,18 @@ type TalkItem = {
   title: string;
   org?: string;
   summary?: string;
-  links: { label: string; href: string }[];
+  links: { label: string; href: string; external: boolean }[];
 };
 
 const talks = (talksData as { talks: Talk[] }).talks.map((talk): TalkItem => ({
   title: talk.title,
   org: talk.org,
   summary: talk.summary,
-  links: Object.entries(talk.links ?? {}).map(([label, href]) => ({ label, href })),
+  links: Object.entries(talk.links ?? {}).map(([label, href]) => ({
+    label,
+    href,
+    external: /^https?:\/\//.test(href),
+  })),
 }));
 ---
 
@@ -45,14 +49,23 @@ const talks = (talksData as { talks: Talk[] }).talks.map((talk): TalkItem => ({
                 {talk.links.length > 0 && (
                   <div class="talk-links">
                     {talk.links.map((link) => (
-                      <a
-                        href={link.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`${link.label} for ${talk.title}`}
-                      >
-                        {link.label}
-                      </a>
+                      link.external ? (
+                        <a
+                          href={link.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`${link.label} for ${talk.title}`}
+                        >
+                          {link.label}
+                        </a>
+                      ) : (
+                        <a
+                          href={link.href}
+                          aria-label={`${link.label} for ${talk.title}`}
+                        >
+                          {link.label}
+                        </a>
+                      )
                     ))}
                   </div>
                 )}
@@ -80,14 +93,15 @@ const talks = (talksData as { talks: Talk[] }).talks.map((talk): TalkItem => ({
   .talks { margin: 0; padding: 0; list-style: none; }
   .talk {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     align-items: flex-start;
-    gap: var(--space-2) var(--space-3);
+    justify-content: space-between;
+    gap: var(--space-3);
     padding: var(--space-3) var(--gutter);
     border-bottom: var(--rule);
   }
   .talk:last-child { border-bottom: 0; }
-  .talk-main { flex: 1 1 20rem; min-width: 0; display: flex; flex-direction: column; gap: var(--space-1); }
+  .talk-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: var(--space-1); }
   .talk-title {
     color: var(--ink);
     font: var(--type-card);
@@ -100,7 +114,7 @@ const talks = (talksData as { talks: Talk[] }).talks.map((talk): TalkItem => ({
     font: 400 14px/1.45 var(--font-text);
   }
   .talk-meta {
-    flex: 0 1 auto;
+    flex: 0 1 24rem;
     min-width: 0;
     display: flex;
     flex-direction: column;
@@ -135,10 +149,14 @@ const talks = (talksData as { talks: Talk[] }).talks.map((talk): TalkItem => ({
     background: var(--paper);
   }
 
+  @media (max-width: 899px) {
+    .talk { flex-direction: column; gap: var(--space-2); }
+    .talk-meta { flex-basis: auto; align-items: flex-start; text-align: left; }
+    .talk-links { justify-content: flex-start; }
+  }
+
   @media (max-width: 767px) {
     .speak-hero { padding-block: var(--space-4); }
-    .talk-meta { flex-basis: 100%; align-items: flex-start; text-align: left; }
-    .talk-links { justify-content: flex-start; gap: var(--space-2); }
     .book-embed iframe { min-height: 650px; }
   }
 </style>
