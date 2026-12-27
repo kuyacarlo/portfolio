@@ -147,9 +147,9 @@ cv:
         stack: LangGraph, Auth0
         description: Pre-push secret scanning with phone-based approval.
       - name: Kasigla
-        location: Healthcare Telemetry Hackathon 2026 — Participant
+        location: AWS Build Over Nights, Health & Well-being track — Participant
         summary: Offline-first hypertension monitoring platform enabling patients to record blood pressure readings offline and execute protocol-buffered, device-to-device handoffs to Barangay Health Workers (BHWs); structured local SQLite persistence and standardized CSV clinical exports for Rural Health Units (RHUs).
-        event: Healthcare Telemetry Hackathon 2026
+        event: AWS Build Over Nights, Health & Well-being track
         result: Participant
         source: https://github.com/Phasmanastasis/PhasmaFrame
         stack: Astro, React, Hono, SQLite, Protocol Buffers, Docker
@@ -181,6 +181,8 @@ cv:
         event: NASA Space Apps 2026
         result: Participant
         podium: "false"
+        live: https://caseclosed.kuyacarlo.dev/
+        source: https://github.com/kuyacarlo/case-closed
         stack: Python, FastAPI, React, TypeScript, Leaflet, NASA APIs, Google Earth Engine, Vercel
         description: Climate trend-analysis platform across 1,647 Philippine municipalities.
         print: "true"
@@ -210,6 +212,7 @@ cv:
         summary: This feline social media platform was built to proactively prevent cat aggression by securely exchanging behavioral and temperament data between participating owners. The system uses data analytics to identify and flag potential aggression triggers, promoting better pet management and safety.
         event: Computer Science Society
         result: Award
+        award: "true"
         stack: Design
         description: Feline social platform that flags cat-aggression triggers between owners.
       - name: DecisionGuard
@@ -249,11 +252,43 @@ cv:
         stack: UGOS AI Skill, vision-ocr, vision-vlm
         description: Pairs scanned photos with handwritten backs and files approved metadata on-device.
     Projects:
-      - name: ComplyAIgent
-        summary: Agentic DevSecOps compliance engine compiling regulatory text into pre-push guardrails; Go CLI with Gitleaks + entropy scoring and LangGraph human-in-the-loop approvals.
-        description: Agentic DevSecOps compliance engine. AMD Developer Hackathon 2026.
+      - name: BetterBulakan
+        summary: Public utility portal and information transparency hub for the Municipality of Bulakan, Bulacan.
+        description: Civic portal for Bulakan, Bulacan.
+        layers: "5,6"
+        links: '{"source":"https://github.com/kuyacarlo/betterbulakan","live":"https://betterbulakan.org"}'
+        featured: "true"
+        print: "true"
+        print_order: "3"
+        print_title: BetterBulakan [Civic Tech]
+        print_text: Public utility portal and information transparency hub for the Municipality of Bulakan, Bulacan (betterbulakan.org).
+      - name: "Ruta: LTFRB Route Explorer"
+        summary: Interactive map and searchable browser for LTFRB public-utility-vehicle routes across the Philippines, backed by geocoded endpoints, OSRM road geometry, and published GeoJSON/Parquet datasets.
+        description: Interactive map and searchable browser for LTFRB public transit routes.
+        layers: "5"
+        links: '{"source":"https://github.com/kuyacarlo/ltfrb-routes-map","live":"https://ruta.kuyacarlo.dev"}'
+        featured: "true"
+      - name: "Kurso: CHED CMO Browser"
+        summary: Searchable archive of CHED Memorandum Orders (2000–2026) with full-text OCR search, Cloudflare Workers + D1/R2 backend, public JSON API, and stateless MCP server.
+        description: Searchable archive, OCR full-text index, API, and MCP server for CHED Memorandum Orders.
         layers: "4,5"
-        links: '{"source":"https://github.com/liitkud/complyaigent","live":"https://ferretops.kuyacarlo.workers.dev/"}'
+        links: '{"source":"https://github.com/kuyacarlo/ched-cmo-search","live":"https://kurso.kuyacarlo.dev"}'
+        featured: "true"
+      - name: v4l2loopback-fedora
+        summary: Fedora packaging script and DKMS automation for Video4Linux loopback virtual camera devices.
+        description: Fedora packaging and DKMS automation for a kernel module.
+        layers: "2"
+        links: '{"source":"https://github.com/kuyacarlo/v4l2loopback-fedora"}'
+        featured: "true"
+        print: "true"
+        print_order: "5"
+        print_title: v4l2loopback-fedora [DKMS, Shell]
+        print_text: Packaging script and DKMS module automation for Video4Linux loopback virtual camera devices on Fedora Linux.
+      - name: BulSU Tools
+        summary: Community-maintained collection of free, open-source web applications and utilities built for Bulacan State University students.
+        description: Community-maintained open-source web tools for BulSU students.
+        layers: "5,6"
+        links: '{"source":"https://github.com/bulsutools/website","live":"https://bulsu.tools"}'
         featured: "true"
       - name: andromeda
         summary: Self-hosted homelab running rootless Podman services, a private Netbird mesh, a Forgejo git forge, and monitoring.
@@ -271,28 +306,6 @@ cv:
         print_order: "1"
         print_title: Git Profile and SSH Profile (git-profile / ssh-profile) [Go]
         print_text: CLI suite for seamlessly switching multiple Git identities, GPG signing keys, and scoped SSH URLs per repository.
-      - name: WorkSight
-        summary: Agentic engine transforming fragmented enterprise metadata into predictive burnout and productivity insights.
-        description: Agentic engine for workforce burnout and productivity insights.
-        layers: "4,5"
-        links: '{"source":"https://github.com/4sightorg/worksight"}'
-        featured: "true"
-      - name: Kasigla
-        summary: Offline-first hypertension monitoring platform with protocol-buffered device-to-device handoffs to Barangay Health Workers.
-        description: Offline-first hypertension follow-up MVP.
-        layers: "5,6"
-        links: '{"source":"https://github.com/Phasmanastasis/PhasmaFrame"}'
-        featured: "false"
-      - name: BetterBulakan
-        summary: Public utility portal and information transparency hub for the Municipality of Bulakan, Bulacan.
-        description: Civic portal for Bulakan, Bulacan.
-        layers: "5,6"
-        links: '{"source":"https://github.com/kuyacarlo/betterbulakan"}'
-        featured: "true"
-        print: "true"
-        print_order: "3"
-        print_title: BetterBulakan [Civic Tech]
-        print_text: Public utility portal and information transparency hub for the Municipality of Bulakan, Bulacan (betterbulakan.org).
       - name: room-tba
         summary: Automated campus schedule and room vacancy finder for BulSU students.
         description: Schedule and room finder for BulSU students.
@@ -313,16 +326,6 @@ cv:
         print_order: "4"
         print_title: freestack [Astro]
         print_text: Curated open-source catalog of free developer tools, student unlocks, and startup tiers with commercial terms and limit notes.
-      - name: v4l2loopback-fedora
-        summary: Fedora packaging script and DKMS automation for Video4Linux loopback virtual camera devices.
-        description: Fedora packaging and DKMS automation for a kernel module.
-        layers: "2"
-        links: '{"source":"https://github.com/kuyacarlo/v4l2loopback-fedora"}'
-        featured: "true"
-        print: "true"
-        print_order: "5"
-        print_title: v4l2loopback-fedora [DKMS, Shell]
-        print_text: Packaging script and DKMS module automation for Video4Linux loopback virtual camera devices on Fedora Linux.
       - name: quadlet-compose + generator
         summary: Manage Podman Compose stacks as systemd user services via a systemd generator.
         description: Systemd generator running Podman Compose stacks as user services.
