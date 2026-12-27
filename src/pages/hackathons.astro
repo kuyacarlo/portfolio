@@ -1,10 +1,12 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import hackathons from '../data/hackathons.json';
+import { projectLinks } from '../lib/project-links';
 
-const podiums = hackathons.filter((item) => item.podium);
-const awards = hackathons.filter((item) => !item.podium && item.award);
-const results = [...podiums, ...awards, ...hackathons.filter((item) => !item.podium && !item.award)];
+const items = hackathons.map((item) => ({ ...item, ...projectLinks({ live: item.live, source: item.source }) }));
+const podiums = items.filter((item) => item.podium);
+const awards = items.filter((item) => !item.podium && item.award);
+const results = [...podiums, ...awards, ...items.filter((item) => !item.podium && !item.award)];
 ---
 
 <Layout title="Hackathons — John Carlo Santos" description="Hackathon projects and results by John Carlo Santos.">
@@ -19,7 +21,12 @@ const results = [...podiums, ...awards, ...hackathons.filter((item) => !item.pod
           <li class:list={['result', { podium: item.podium, award: item.award, highlighted: item.podium || item.award }]}>
             <span class="r-place">{item.result}</span>
             <span class="r-project-copy">
-              {item.source ? <a class="r-project" href={item.source} target="_blank" rel="noopener noreferrer">{item.project}</a> : <span class="r-project">{item.project}</span>}
+              <span class="r-project-head">
+                {item.primary ? <a class="r-project" href={item.primary.href} target="_blank" rel="noopener noreferrer">{item.project}</a> : <span class="r-project">{item.project}</span>}
+                {item.rest.map((link) => (
+                  <a class="r-source" href={link.href} target="_blank" rel="noopener noreferrer" aria-label={`${link.label} for ${item.project}`}>{link.label}</a>
+                ))}
+              </span>
               {item.description && <span class="r-writeup">{item.description}</span>}
             </span>
             <span class="r-event">{item.event}</span>
@@ -39,12 +46,16 @@ const results = [...podiums, ...awards, ...hackathons.filter((item) => !item.pod
   .result > * { min-width: 0; padding: var(--space-3) var(--gutter); }
   .result .r-place { flex: 0 0 200px; font: 400 13px/1.4 var(--font-mono); text-transform: uppercase; }
   .result .r-project-copy { flex: 1.5 1 300px; display: flex; flex-direction: column; gap: 3px; }
+  .result .r-project-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; }
   .result .r-project { width: fit-content; font: 800 18px/1.3 var(--font-display); }
   .result a.r-project { text-decoration-thickness: 1px; text-underline-offset: 3px; }
   .result a.r-project:hover { text-decoration-thickness: 2px; }
+  .result .r-source { font: 400 13px/1.4 var(--font-mono); text-decoration-thickness: 1px; text-underline-offset: 3px; }
   /* Blue fails on black, so highlighted names stay paper-on-ink and keep the underline. */
-  .result.highlighted a.r-project, .result.highlighted a.r-project:hover { color: var(--solid-text); }
-  .result.highlighted a.r-project:focus-visible { outline-color: var(--solid-text); }
+  .result.highlighted a.r-project, .result.highlighted a.r-project:hover,
+  .result.highlighted .r-source, .result.highlighted .r-source:hover { color: var(--solid-text); }
+  .result.highlighted a.r-project:focus-visible,
+  .result.highlighted .r-source:focus-visible { outline-color: var(--solid-text); }
   .result .r-writeup { font: 400 14px/1.4 var(--font-text); }
   .result .r-event { flex: 1 1 180px; font: 400 15px/1.4 var(--font-text); }
   .podium, .highlighted { background: var(--solid); color: var(--solid-text); }

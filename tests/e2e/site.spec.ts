@@ -168,7 +168,8 @@ test('/hackathons leads with podiums and awards on black and carries the new lin
     expect(style.color).toBe(tokens.solidText);
   }
   const caseClosed = page.locator('.result', { hasText: 'Case Closed' });
-  await expect(caseClosed.locator('a.r-project')).toHaveAttribute('href', 'https://github.com/kuyacarlo/case-closed');
+  await expect(caseClosed.locator('a.r-project')).toHaveAttribute('href', 'https://caseclosed.kuyacarlo.dev/');
+  await expect(caseClosed.locator('a.r-source')).toHaveAttribute('href', 'https://github.com/kuyacarlo/case-closed');
   await expect(page.locator('.result', { hasText: 'Kasigla' })).toContainText('AWS Build Over Nights, Health & Well-being track');
 });
 

@@ -130,6 +130,7 @@ const hackathons = entries('Hackathons & Competitions').map((h) => {
     award: flag(h.award),
   };
   if (h.description) item.description = h.description;
+  if (h.live) item.live = h.live;
   if (h.source) item.source = h.source;
   return item;
 });

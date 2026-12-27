@@ -181,6 +181,7 @@ cv:
         event: NASA Space Apps 2026
         result: Participant
         podium: "false"
+        live: https://caseclosed.kuyacarlo.dev/
         source: https://github.com/kuyacarlo/case-closed
         stack: Python, FastAPI, React, TypeScript, Leaflet, NASA APIs, Google Earth Engine, Vercel
         description: Climate trend-analysis platform across 1,647 Philippine municipalities.

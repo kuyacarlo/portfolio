@@ -59,6 +59,7 @@
     "podium": false,
     "award": false,
     "description": "Climate trend-analysis platform across 1,647 Philippine municipalities.",
+    "live": "https://caseclosed.kuyacarlo.dev/",
     "source": "https://github.com/kuyacarlo/case-closed"
   },
   {
