@@ -35,6 +35,40 @@ test('resume: desktop shows every bullet and no toggle', async ({ page }, info) 
   await expect(page.locator('[data-resume-more]:visible')).toHaveCount(0);
 });
 
+test('resume: print view matches CV structure and omits private contact details', async ({ page }, info) => {
+  test.skip(isPhone(info.project.name), 'desktop print view');
+  await page.goto('/resume');
+  await page.emulateMedia({ media: 'print' });
+
+  const printView = page.locator('.resume-print');
+  await expect(printView).toBeVisible();
+  await expect(page.locator('.resume-hero')).toBeHidden();
+
+  await expect(printView.locator('h2')).toHaveText([
+    'Skills',
+    'Experience',
+    'Hackathons',
+    'Open-Source Projects',
+    'Speaking Engagements',
+    'Leadership & Involvement',
+    'Certifications & Trainings',
+    'Education',
+  ]);
+
+  const header = printView.locator('.print-header');
+  await expect(header).toContainText('John Carlo Santos');
+  await expect(header).toContainText('Bulacan, Philippines');
+  await expect(header).toContainText('santos.karlo@outlook.com');
+  await expect(header).toContainText('linkedin.com/in/kuyacarlo');
+  await expect(header).toContainText('github.com/kuyacarlo');
+  await expect(header).not.toContainText('09938650372');
+  await expect(header).not.toContainText('San Francisco');
+
+  await expect(printView).toContainText('Millia Labs Pte. Ltd.');
+  await expect(printView).toContainText('Quality Checks for Devs and Data Pros');
+  await expect(printView).toContainText('Expected 2028');
+});
+
 test('certs: only certs with a verify link render, with no placeholder cards', async ({ page }) => {
   await page.goto('/certs');
   const verified = (certData.certs as { verifyUrl?: string }[]).filter((cert) => cert.verifyUrl);
