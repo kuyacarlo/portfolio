@@ -3,21 +3,18 @@ import Layout from '../layouts/Layout.astro';
 import talksData from '../data/talks.json';
 import { displayHost, site } from '../lib/site';
 
-type Talk = {
+type TalkSource = {
   title: string;
   org?: string;
   summary?: string;
-  links: Record<string, string>;
+  links?: Record<string, string>;
 };
 
-type TalkItem = {
-  title: string;
-  org?: string;
-  summary?: string;
-  links: { label: string; href: string; external: boolean }[];
+type TalkItem = Omit<TalkSource, "links"> & {
+  links: Array<{ label: string; href: string; external: boolean }>;
 };
 
-const talks = (talksData as { talks: Talk[] }).talks.map((talk): TalkItem => ({
+const talks = (talksData as { talks: TalkSource[] }).talks.map((talk): TalkItem => ({
   title: talk.title,
   org: talk.org,
   summary: talk.summary,
@@ -59,10 +56,7 @@ const talks = (talksData as { talks: Talk[] }).talks.map((talk): TalkItem => ({
                           {link.label}
                         </a>
                       ) : (
-                        <a
-                          href={link.href}
-                          aria-label={`${link.label} for ${talk.title}`}
-                        >
+                        <a href={link.href} aria-label={`${link.label} for ${talk.title}`}>
                           {link.label}
                         </a>
                       )
@@ -91,50 +85,35 @@ const talks = (talksData as { talks: Talk[] }).talks.map((talk): TalkItem => ({
   .speak-hero { padding: var(--space-5) var(--gutter); }
   .speak-hero h1 { margin: 0; font: var(--type-page-title); letter-spacing: var(--track-tight); }
   .talks { margin: 0; padding: 0; list-style: none; }
-  .talk {
-    display: flex;
-    flex-wrap: nowrap;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: var(--space-3);
-    padding: var(--space-3) var(--gutter);
-    border-bottom: var(--rule);
-  }
+  .talk { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-1) var(--space-3); padding: var(--space-3) var(--gutter); border-bottom: var(--rule); }
   .talk:last-child { border-bottom: 0; }
-  .talk-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: var(--space-1); }
-  .talk-title {
-    color: var(--ink);
-    font: var(--type-card);
-    letter-spacing: var(--track-tight);
+  .talk-main {
+    flex: 1 1 30rem;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
   }
+  .talk-title { display: block; min-width: 0; font: var(--type-card); letter-spacing: var(--track-tight); }
   .talk-summary {
     max-width: 68ch;
     margin: 0;
     color: var(--muted);
-    font: 400 14px/1.45 var(--font-text);
+    font: var(--type-body);
+    text-wrap: pretty;
   }
+  .talk-org { flex: 0 1 auto; min-width: 0; font: var(--type-label); color: var(--muted); text-transform: uppercase; }
   .talk-meta {
     flex: 0 1 24rem;
     min-width: 0;
     display: flex;
     flex-direction: column;
-    align-items: flex-end;
-    text-align: right;
+    align-items: flex-start;
     gap: var(--space-1);
   }
-  .talk-org {
-    color: var(--muted);
-    font: var(--type-label);
-    text-transform: uppercase;
-  }
-  .talk-links {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    gap: var(--space-2);
-  }
+  .talk-links { display: flex; flex-wrap: wrap; gap: var(--space-2); }
   .talk-links a {
-    font: 400 13px/1.4 var(--font-mono);
+    font: 400 0.8125rem/1.5rem var(--font-mono);
   }
   .book-embed {
     display: flex;
@@ -144,19 +123,23 @@ const talks = (talksData as { talks: Talk[] }).talks.map((talk): TalkItem => ({
     display: block;
     flex: 1 0 auto;
     width: 100%;
-    min-height: 720px;
+    min-height: 45rem;
     border: 0;
     background: var(--paper);
   }
-
-  @media (max-width: 899px) {
-    .talk { flex-direction: column; gap: var(--space-2); }
-    .talk-meta { flex-basis: auto; align-items: flex-start; text-align: left; }
-    .talk-links { justify-content: flex-start; }
-  }
-
-  @media (max-width: 767px) {
-    .speak-hero { padding-block: var(--space-4); }
-    .book-embed iframe { min-height: 650px; }
+  @media (max-width: 48rem) {
+    .speak-hero {
+      padding-block: var(--space-4);
+    }
+    .talk-meta,
+    .talk-org,
+    .talk-links {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .book-embed iframe {
+      min-height: 40.625rem;
+    }
   }
 </style>
